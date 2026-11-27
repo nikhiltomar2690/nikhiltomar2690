@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="590" height="110" viewBox="0 0 590 110" fill="none">
 <defs>
-  <radialGradient id="glow"><stop offset="0" stop-color="#efadc9" stop-opacity=".22"/><stop offset="1" stop-color="#efadc9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#efadc9" stop-opacity=".10"/><stop offset="1" stop-color="#efadc9" stop-opacity="0"/></radialGradient>
   <linearGradient id="pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd3d9"/><stop offset="1" stop-color="#efadc9"/></linearGradient>
   <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd3d9" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#efadc9" stop-opacity=".3"/></linearGradient>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffd3d9" fill-opacity=".07"/></pattern>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffd3d9" fill-opacity=".05"/></pattern>
   <clipPath id="clip"><rect width="590" height="110" rx="18"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
-  <rect width="590" height="110" fill="#0d0b0e"/>
+  <rect width="590" height="110" fill="#0d1117"/>
   <rect width="590" height="110" fill="url(#dots)"/>
 
-  <text x="28" y="44" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#fdf2f6">devsunite_mentorship_api</text>
-  <text x="28" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#b8a9b0">Mentorship booking API</text>
-  <text x="28" y="92" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#efadc9">TypeScript · Node</text>
+  <text x="28" y="44" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#ffffff">devsunite_mentorship_api</text>
+  <text x="28" y="72" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#c9d1d9">Mentorship booking API</text>
+  <text x="28" y="94" font-family="'Courier New', Courier, monospace" font-size="13" fill="#efadc9">TypeScript · Node</text>
   <text x="560" y="46" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" fill="#ffd3d9">↗</text>
 </g>
 <rect x=".5" y=".5" width="589" height="109" rx="17.5" stroke="url(#edge)"/>

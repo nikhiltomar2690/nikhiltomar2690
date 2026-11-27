@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/nikhil-tomar-686a3921b/"><img src="./assets/btn-linkedin.svg" height="56" alt="LinkedIn" /></a>
-  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/btn-email.svg" height="56" alt="Email" /></a>
-  <a href="https://drive.google.com/file/d/1mPP1yA3GvkBkyd4ah561GwwzBR-YDD7a/view?usp=sharing"><img src="./assets/btn-resume.svg" height="56" alt="Résumé" /></a>
+  <a href="https://www.linkedin.com/in/nikhil-tomar-686a3921b/"><img src="./assets/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>
+  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/btn-email.svg" height="44" alt="Email" /></a>
+  <a href="https://drive.google.com/file/d/1mPP1yA3GvkBkyd4ah561GwwzBR-YDD7a/view?usp=sharing"><img src="./assets/btn-resume.svg" height="44" alt="Résumé" /></a>
 </p>
 
 <br/>

@@ -21,15 +21,18 @@ TOKEN = os.environ["GH_TOKEN"]
 
 SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace"
-BG = "#0d0b0e"
-TEXT = "#fdf2f6"
-MUTED = "#b8a9b0"
-DIM = "#7d6f76"
+BG = "#0d1117"
+TYPE = "'Courier New', Courier, monospace"
+CHIP = "#f9e0ea"
+CHIP_TEXT = "#5a3446"
+TEXT = "#ffffff"
+MUTED = "#c9d1d9"
+DIM = "#8b949e"
 PINK = "#ffd3d9"
 PINK2 = "#efadc9"
 PINK3 = "#f9e0ea"
 DEEP = "#3a2230"
-RAMP = ["#ffd3d9", "#efadc9", "#d98fb0", "#b97f98", "#8a6273", "#5c4450"]
+RAMP = ["#efadc9", "#ffd3d9", "#f9e0ea", "#d9a3bb", "#b98aa0", "#8b6b7b"]
 
 
 # ---------------------------------------------------------------- data
@@ -109,10 +112,10 @@ def frame(w, h, body, rx=18, glow=True):
   </ellipse>"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">
 <defs>
-  <radialGradient id="glow"><stop offset="0" stop-color="{PINK2}" stop-opacity=".22"/><stop offset="1" stop-color="{PINK2}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="{PINK2}" stop-opacity=".10"/><stop offset="1" stop-color="{PINK2}" stop-opacity="0"/></radialGradient>
   <linearGradient id="pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{PINK}"/><stop offset="1" stop-color="{PINK2}"/></linearGradient>
   <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PINK}" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="{PINK2}" stop-opacity=".3"/></linearGradient>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="{PINK}" fill-opacity=".07"/></pattern>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="{PINK}" fill-opacity=".05"/></pattern>
   <clipPath id="clip"><rect width="{w}" height="{h}" rx="{rx}"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
@@ -130,16 +133,25 @@ def sparkle(x, y, s=6, delay=0):
     <animate attributeName="opacity" values=".2;1;.2" dur="3s" begin="{delay}s" repeatCount="indefinite"/></path>"""
 
 
+def badge(x, y, label, icon="", h=30, fs=12):
+    """Reference-style badge: pink icon block + white label block, sharp corners."""
+    iw = h if icon else 0
+    tw = 24 + len(label) * fs * 0.78
+    ic = f'<rect x="{x}" y="{y}" width="{iw}" height="{h}" fill="{CHIP}"/>{icon}' if icon else ""
+    return f"""<g>{ic}
+    <rect x="{x+iw}" y="{y}" width="{tw:.0f}" height="{h}" fill="#ffffff"/>
+    <text x="{x+iw+tw/2:.0f}" y="{y+h/2+fs*0.36:.1f}" text-anchor="middle" font-family="{SANS}" font-size="{fs}" font-weight="700" fill="#24292f" letter-spacing="1.6">{escape(label.upper())}</text></g>""", iw + tw
+
+
 def image_panel(name, x, y, w, h, fade_to="right"):
     fx = ("0", "1") if fade_to == "right" else ("1", "0")
     return f"""<defs>
     <linearGradient id="fade-{name[:3]}" x1="{fx[0]}" y1="0" x2="{fx[1]}" y2="0">
-      <stop offset=".72" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity="1"/>
+      <stop offset=".5" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}" stop-opacity="1"/>
     </linearGradient>
   </defs>
   <image href="{embed(name)}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
-  <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PINK2}" fill-opacity=".06"/>
-  <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#fade-{name[:3]})"/>"""
+    <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#fade-{name[:3]})"/>"""
 
 
 # ---------------------------------------------------------------- cards
@@ -161,28 +173,21 @@ def hero(d):
         x = 450 + (i % 3) * 230
         y = 430 + (i // 3) * 66
         mx += f"""<text x="{x}" y="{y}" font-family="{SANS}" font-size="28" font-weight="600" fill="{TEXT}" letter-spacing="-.5">{v}</text>
-  <text x="{x}" y="{y+22}" font-family="{MONO}" font-size="11.5" fill="{DIM}">{escape(l)}</text>"""
+  <text x="{x}" y="{y+22}" font-family="{TYPE}" font-size="13" fill="{PINK2}">{escape(l)}</text>"""
     body = f"""
   {image_panel("top.jpg", 0, 0, iw, h, "right")}
   {sparkle(1110, 70, 7, 0)}{sparkle(1150, 118, 4, 1.1)}{sparkle(1060, 140, 3, 2)}
 
-  <g transform="translate(450,62)">
-    <rect width="214" height="28" rx="14" fill="{PINK}" fill-opacity=".08" stroke="{PINK}" stroke-opacity=".25"/>
-    <circle cx="16" cy="14" r="4" fill="{PINK}"/>
-    <circle cx="16" cy="14" r="4" fill="{PINK}" opacity=".6">
-      <animate attributeName="r" values="4;9;4" dur="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".6;0;.6" dur="2.4s" repeatCount="indefinite"/>
-    </circle>
-    <text x="30" y="19" font-family="{SANS}" font-size="12.5" font-weight="500" fill="{PINK3}">Building DevsUnite · open to collab</text>
-  </g>
+  {badge(450, 60, "Building DevsUnite", icon=f'<circle cx="465" cy="75" r="4.5" fill="{PINK2}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>', h=30, fs=11)[0]}
+  {badge(450 + 30 + 24 + 18 * 11 * 0.78 + 10, 60, "open to collab", h=30, fs=11)[0]}
 
-  <text x="446" y="168" font-family="{SANS}" font-size="70" font-weight="800" fill="{TEXT}" letter-spacing="-3">Nikhil Tomar</text>
-  <text x="450" y="208" font-family="{MONO}" font-size="13" fill="{PINK2}" letter-spacing="2.5">FULL-STACK ENGINEER · AI PRODUCTS</text>
+  <text x="446" y="170" font-family="{SANS}" font-size="70" font-weight="800" fill="url(#pink)" letter-spacing="-3">Nikhil Tomar</text>
+  <text x="450" y="210" font-family="{TYPE}" font-size="17" fill="{PINK2}" letter-spacing="1">full-stack engineer · AI products &lt;3</text>
 
   <text x="450" y="258" font-family="{SANS}" font-size="20" fill="{MUTED}">I design, build and ship AI products end to end —</text>
   <text x="450" y="286" font-family="{SANS}" font-size="20" fill="{MUTED}">from <tspan fill="{TEXT}" font-weight="600">LLM agents</tspan> to the apps people use every day.</text>
 
-  <g font-family="{MONO}" font-size="12.5" fill="{DIM}">
+  <g font-family="{TYPE}" font-size="14" fill="{DIM}">
     <text x="450" y="334"><tspan fill="{PINK}">now   </tspan>AI hiring platform for tech teams</text>
     <text x="450" y="356"><tspan fill="{PINK}">stack </tspan>TypeScript · Next.js · Node · Python · Kotlin</text>
   </g>
@@ -206,11 +211,11 @@ def section(key, num, title, sub):
     body = f"""
   <rect x="28" y="26" width="3" height="40" rx="1.5" fill="url(#pink)"/>
   <text x="46" y="50" font-family="{SANS}" font-size="27" font-weight="700" fill="{TEXT}" letter-spacing="-.7">{escape(title)}</text>
-  <text x="46" y="73" font-family="{MONO}" font-size="12" fill="{DIM}">{escape(sub)}</text>
+  <text x="46" y="73" font-family="{TYPE}" font-size="14" fill="{PINK2}">{escape(sub)}</text>
   <line x1="520" y1="46" x2="1080" y2="46" stroke="{PINK}" stroke-opacity=".1"/>
   <line x1="520" y1="46" x2="600" y2="46" stroke="url(#pink)">
     <animate attributeName="x2" values="560;1080;560" dur="9s" repeatCount="indefinite"/></line>
-  <text x="1164" y="58" text-anchor="end" font-family="{MONO}" font-size="22" fill="{PINK}" fill-opacity=".45">{num}</text>"""
+  <text x="1164" y="58" text-anchor="end" font-family="{TYPE}" font-size="24" fill="{PINK}" fill-opacity=".6">{num}</text>"""
     return frame(w, h, body, rx=14, glow=False)
 
 
@@ -236,21 +241,20 @@ def project(p):
     tag_svg, tx = "", 32
     for t in tags:
         tw = 16 + len(t) * 7.4
-        tag_svg += f"""<rect x="{tx}" y="196" width="{tw:.0f}" height="26" rx="13" fill="{PINK}" fill-opacity=".06" stroke="{PINK}" stroke-opacity=".2"/>
-    <text x="{tx + tw/2:.0f}" y="213" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{PINK3}">{escape(t)}</text>"""
-        tx += tw + 8
+        b, bw_ = badge(tx, 196, t, h=26, fs=10.5)
+        tag_svg += b
+        tx += bw_ + 8
     desc = "".join(
         f'<text x="32" y="{124 + i*24}" font-family="{SANS}" font-size="15" fill="{MUTED}">{escape(l)}</text>'
         for i, l in enumerate(lines)
     )
-    sw = 22 + len(status) * 7
+    sw = 20 + len(status) * 8.4
     body = f"""
   <rect x="32" y="34" width="3" height="42" rx="1.5" fill="url(#pink)"/>
   <text x="48" y="54" font-family="{SANS}" font-size="24" font-weight="700" fill="{TEXT}" letter-spacing="-.6">{escape(title)}</text>
-  <text x="48" y="76" font-family="{SANS}" font-size="14" fill="{PINK2}">{escape(sub)}</text>
-  <rect x="{558-sw:.0f}" y="36" width="{sw:.0f}" height="22" rx="11" fill="{PINK}" fill-opacity=".08"/>
-  <circle cx="{558-sw+11:.0f}" cy="47" r="3" fill="{PINK}"/>
-  <text x="{558-sw+20:.0f}" y="51" font-family="{MONO}" font-size="11" fill="{PINK3}">{status}</text>
+  <text x="48" y="77" font-family="{TYPE}" font-size="15" fill="{PINK2}">{escape(sub)}</text>
+  <rect x="{558-sw:.0f}" y="36" width="{sw:.0f}" height="22" fill="{CHIP}"/>
+  <text x="{558-sw/2:.0f}" y="51" text-anchor="middle" font-family="{SANS}" font-size="10.5" font-weight="700" fill="{CHIP_TEXT}" letter-spacing="1.2">{status.upper()}</text>
   {desc}
   {tag_svg}"""
     return frame(w, h, body)
@@ -269,7 +273,7 @@ def stats(d):
         last = i == n - 1
         delay = 0.15 * i
         bars += f"""
-    <rect x="{x}" y="{base}" width="{bw}" height="0" rx="8" fill="{'url(#barg)' if last else '#2a1f25'}">
+    <rect x="{x}" y="{base}" width="{bw}" height="0" rx="8" fill="{'url(#barg)' if last else '#21262d'}">
       <animate attributeName="height" from="0" to="{bh:.1f}" begin="{delay}s" dur=".9s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/>
       <animate attributeName="y" from="{base}" to="{base-bh:.1f}" begin="{delay}s" dur=".9s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/>
     </rect>
@@ -292,11 +296,11 @@ def stats(d):
     body = f"""
   <defs><linearGradient id="barg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{PINK2}"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
   <clipPath id="lang"><rect x="{lx}" y="112" width="{lw}" height="12" rx="6"/></clipPath></defs>
-  <text x="64" y="64" font-family="{MONO}" font-size="12" fill="{PINK2}" letter-spacing="1.6">CONTRIBUTIONS BY YEAR</text>
+  <text x="64" y="64" font-family="{TYPE}" font-size="16" fill="{PINK2}">contributions by year</text>
   <text x="64" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">Public + private · <tspan fill="{TEXT}" font-weight="600">{d['active']}</tspan> active days · <tspan fill="{TEXT}" font-weight="600">{d['streak']}</tspan>-day streak</text>
   {bars}
   <line x1="640" y1="48" x2="640" y2="310" stroke="{PINK}" stroke-opacity=".08"/>
-  <text x="{lx}" y="64" font-family="{MONO}" font-size="12" fill="{PINK2}" letter-spacing="1.6">LANGUAGES · ALL REPOS</text>
+  <text x="{lx}" y="64" font-family="{TYPE}" font-size="16" fill="{PINK2}">languages · all repos</text>
   <text x="{lx}" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">By code size across {d['repos']} repositories</text>
   <g clip-path="url(#lang)">{seg}</g>
   {legend}"""
@@ -316,13 +320,12 @@ def tools():
     rows = ""
     for r, (label, items) in enumerate(TOOLS):
         y = 48 + r * 56
-        rows += f'<text x="48" y="{y+21}" font-family="{MONO}" font-size="12" fill="{PINK2}">{label}</text>'
+        rows += f'<text x="48" y="{y+21}" font-family="{TYPE}" font-size="15" fill="{PINK2}">{label}</text>'
         x = 190
         for t in items:
-            tw = 30 + len(t) * 8.2
-            rows += f"""<rect x="{x}" y="{y}" width="{tw:.0f}" height="32" rx="16" fill="{PINK}" fill-opacity=".05" stroke="{PINK}" stroke-opacity=".2"/>
-    <text x="{x + tw/2:.0f}" y="{y+21}" text-anchor="middle" font-family="{SANS}" font-size="14" fill="{TEXT}">{escape(t)}</text>"""
-            x += tw + 10
+            b, bw_ = badge(x, y, t, h=30, fs=11.5)
+            rows += b
+            x += bw_ + 10
     return frame(w, h, rows)
 
 
@@ -333,14 +336,21 @@ LINKS = [
 ]
 
 
+ICONS = {
+    "linkedin": '<rect x="14" y="14" width="22" height="22" rx="4" fill="#0A66C2"/><path fill="#fff" d="M18.5 22h2.8v9h-2.8zM19.9 17.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM23 22h2.7v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.5 2 3.5 4.5V31h-2.8v-4.3c0-1 0-2.4-1.4-2.4s-1.7 1.1-1.7 2.3V31H23z"/>',
+    "email": '<rect x="13" y="16" width="24" height="18" rx="2" fill="#EA4335"/><path d="M14 18 L25 26 L36 18" stroke="#fff" stroke-width="2" fill="none"/>',
+    "resume": '<path d="M17 13h11l6 6v18H17z" fill="#4285F4"/><path d="M28 13v6h6" fill="#a8c7fa"/><path d="M20 24h11M20 28h11M20 32h7" stroke="#fff" stroke-width="1.6"/>',
+}
+
+
 def button(key, label, hint):
-    w, h = 220, 56
+    w, h = 250, 50
     body = f"""
-  <circle cx="24" cy="28" r="4" fill="url(#pink)"/>
-  <text x="40" y="25" font-family="{SANS}" font-size="15" font-weight="600" fill="{TEXT}">{escape(label)}</text>
-  <text x="40" y="42" font-family="{MONO}" font-size="10.5" fill="{DIM}">{escape(hint)}</text>
-  <text x="198" y="34" text-anchor="end" font-family="{SANS}" font-size="16" fill="{PINK}">↗</text>"""
-    return frame(w, h, body, rx=14, glow=False)
+  <rect width="50" height="50" fill="{CHIP}"/>
+  {ICONS[key]}
+  <rect x="50" width="{w-50}" height="50" fill="#ffffff"/>
+  <text x="{50 + (w-50)/2:.0f}" y="31" text-anchor="middle" font-family="{SANS}" font-size="14" font-weight="700" fill="#24292f" letter-spacing="2">{escape(label.upper())}</text>"""
+    return frame(w, h, body, rx=4, glow=False).replace('fill="url(#dots)"', 'fill="none"')
 
 
 OSS = [
@@ -356,7 +366,7 @@ def oss(key, name, desc, stack):
     body = f"""
   <text x="28" y="44" font-family="{MONO}" font-size="16" font-weight="600" fill="{TEXT}">{escape(name)}</text>
   <text x="28" y="72" font-family="{SANS}" font-size="14" fill="{MUTED}">{escape(desc)}</text>
-  <text x="28" y="92" font-family="{MONO}" font-size="11" fill="{PINK2}">{escape(stack)}</text>
+  <text x="28" y="94" font-family="{TYPE}" font-size="13" fill="{PINK2}">{escape(stack)}</text>
   <text x="560" y="46" text-anchor="end" font-family="{SANS}" font-size="18" fill="{PINK}">↗</text>"""
     return frame(w, h, body, glow=False)
 
@@ -367,11 +377,11 @@ def contact():
     body = f"""
   {image_panel("bottom.jpg", w - iw, 0, iw, h, "left")}
   {sparkle(110, 70, 6, .4)}{sparkle(150, 110, 3.5, 1.6)}
-  <text x="64" y="120" font-family="{MONO}" font-size="13" fill="{PINK2}" letter-spacing="2.5">GET IN TOUCH</text>
-  <text x="60" y="190" font-family="{SANS}" font-size="52" font-weight="800" fill="{TEXT}" letter-spacing="-2">Let's build something</text>
+  <text x="64" y="120" font-family="{TYPE}" font-size="18" fill="{PINK2}">feel free to reach out &lt;3</text>
+  <text x="60" y="190" font-family="{SANS}" font-size="52" font-weight="800" fill="{TEXT}" letter-spacing="-2">Let&apos;s build something</text>
   <text x="60" y="248" font-family="{SANS}" font-size="52" font-weight="800" fill="url(#pink)" letter-spacing="-2">worth shipping.</text>
   <text x="64" y="300" font-family="{SANS}" font-size="18" fill="{MUTED}">Open to collaborations, freelance builds and interesting problems.</text>
-  <g font-family="{MONO}" font-size="13" fill="{DIM}">
+  <g font-family="{TYPE}" font-size="15" fill="{DIM}">
     <text x="64" y="352"><tspan fill="{PINK}">mail  </tspan>nikhiltomar2690@gmail.com</text>
     <text x="64" y="376"><tspan fill="{PINK}">web   </tspan>linkedin.com/in/nikhil-tomar-686a3921b</text>
   </g>
