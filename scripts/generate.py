@@ -213,8 +213,7 @@ def plain(w, h, body):
 
 SECTIONS = [
     ("work", "01", "Selected work", "1M+ visits · built solo"),
-    ("numbers", "02", "By the numbers", "public + private"),
-    ("stack", "03", "Stack", "daily drivers"),
+    ("stack", "02", "Stack", "daily drivers"),
 ]
 
 
@@ -379,11 +378,10 @@ def main():
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
     (OUT / "projects.svg").write_text(projects())
-    (OUT / "numbers.svg").write_text(stats(d))
     (OUT / "skills.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
-        (OUT / f"h2-{s[0]}.svg").write_text(section(*s))
+        (OUT / f"h3-{s[0]}.svg").write_text(section(*s))
     for k, label in LINKS:
         (OUT / f"link-{k}.svg").write_text(link(label))
     print(json.dumps({k: v for k, v in d.items() if k != "langs"}))

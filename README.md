@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="./assets/h2-work.svg" width="100%" alt="Selected work" />
+<img src="./assets/h3-work.svg" width="100%" alt="Selected work" />
 <img src="./assets/projects.svg" width="100%" alt="DevsUnite Hiring, DevsUnite, FitVoice, JobSniper" />
 
 <br/><br/>
@@ -21,18 +21,5 @@
 
 <br/>
 
-<img src="./assets/h2-numbers.svg" width="100%" alt="By the numbers" />
-<img src="./assets/numbers.svg" width="100%" alt="Contributions per year and languages across all repositories" />
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nikhiltomar2690/nikhiltomar2690/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nikhiltomar2690/nikhiltomar2690/output/github-snake.svg" />
-    <img alt="Contribution snake" src="https://raw.githubusercontent.com/nikhiltomar2690/nikhiltomar2690/output/github-snake-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<br/>
-
-<img src="./assets/h2-stack.svg" width="100%" alt="Stack" />
+<img src="./assets/h3-stack.svg" width="100%" alt="Stack" />
 <img src="./assets/skills.svg" width="100%" alt="Languages, frontend, backend, AI and infra" />
