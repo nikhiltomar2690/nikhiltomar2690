@@ -3,10 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/nikhil-tomar-686a3921b/"><img src="https://img.shields.io/badge/LinkedIn-0f0f12?style=for-the-badge&logo=linkedin&logoColor=a78bfa" /></a>
-  <a href="mailto:nikhiltomar2690@gmail.com"><img src="https://img.shields.io/badge/Email-0f0f12?style=for-the-badge&logo=gmail&logoColor=a78bfa" /></a>
-  <a href="https://drive.google.com/file/d/1mPP1yA3GvkBkyd4ah561GwwzBR-YDD7a/view?usp=sharing"><img src="https://img.shields.io/badge/Résumé-0f0f12?style=for-the-badge&logo=readdotcv&logoColor=a78bfa" /></a>
-  <img src="https://komarev.com/ghpvc/?username=nikhiltomar2690&style=for-the-badge&color=0f0f12&label=VISITORS" />
+  <a href="https://www.linkedin.com/in/nikhil-tomar-686a3921b/"><img src="./assets/btn-linkedin.svg" height="56" alt="LinkedIn" /></a>
+  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/btn-email.svg" height="56" alt="Email" /></a>
+  <a href="https://drive.google.com/file/d/1mPP1yA3GvkBkyd4ah561GwwzBR-YDD7a/view?usp=sharing"><img src="./assets/btn-resume.svg" height="56" alt="Résumé" /></a>
 </p>
 
 <br/>
@@ -52,13 +51,14 @@
 
 ### &nbsp;Open source
 
-| Project | What it is | Stack |
-| :-- | :-- | :-- |
-| [**leetcode-api-docker**](https://github.com/nikhiltomar2690/leetcode-api-docker) | Self-hostable LeetCode data API in a container | TypeScript · Docker |
-| [**passwordless-auth**](https://github.com/nikhiltomar2690/passwordless-auth) | Magic-link + JWT authentication flow | Node · Express · JWT |
-| [**devsunite_mentorship_api**](https://github.com/nikhiltomar2690/devsunite_mentorship_api) | Mentorship booking API behind DevsUnite | TypeScript · Node |
-| [**CryptoNiks**](https://cryptoniks.netlify.app/) | Crypto market dashboard with live charts | React · Chart.js |
-| [**NikChat**](https://nikchat.netlify.app/) | Real-time chat with presence | React · Firebase |
+<p align="center">
+  <a href="https://github.com/nikhiltomar2690/leetcode-api-docker"><img src="./assets/oss-leetcode.svg" width="49%" alt="leetcode-api-docker" /></a>
+  <a href="https://github.com/nikhiltomar2690/passwordless-auth"><img src="./assets/oss-passwordless.svg" width="49%" alt="passwordless-auth" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/nikhiltomar2690/devsunite_mentorship_api"><img src="./assets/oss-mentorship.svg" width="49%" alt="devsunite_mentorship_api" /></a>
+  <a href="https://cryptoniks.netlify.app/"><img src="./assets/oss-cryptoniks.svg" width="49%" alt="CryptoNiks" /></a>
+</p>
 
 <br/>
 

@@ -16,10 +16,10 @@
 <g clip-path="url(#clip)">
   <rect width="590" height="250" fill="#09090b"/>
   <rect width="590" height="250" fill="url(#dots)" mask="url(#dotmask)"/>
-  <ellipse cx="484" cy="0" rx="189" ry="188" fill="url(#glowV)">
+  <ellipse cx="484" cy="0" rx="189" ry="188" fill="url(#glowV)" opacity="0.45">
     <animate attributeName="cx" values="484;425;484" dur="14s" repeatCount="indefinite"/>
   </ellipse>
-  <ellipse cx="578" cy="250" rx="148" ry="150" fill="url(#glowC)">
+  <ellipse cx="578" cy="250" rx="148" ry="150" fill="url(#glowC)" opacity="0.45">
     <animate attributeName="cy" values="250;212;250" dur="11s" repeatCount="indefinite"/>
   </ellipse>
 

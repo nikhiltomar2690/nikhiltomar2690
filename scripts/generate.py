@@ -40,7 +40,7 @@ def gql(query):
 
 
 def fetch():
-    now = dt.datetime.utcnow()
+    now = dt.datetime.now(dt.timezone.utc)
     v = gql("query{viewer{createdAt}}")
     first_year = int(v["createdAt"][:4])
     years = list(range(first_year, now.year + 1))
@@ -104,14 +104,14 @@ def defs():
   </linearGradient>"""
 
 
-def frame(w, h, body, glow=True):
+def frame(w, h, body, glow=True, strength=1.0):
     glows = ""
     if glow:
         glows = f"""
-  <ellipse cx="{w*0.82:.0f}" cy="0" rx="{w*0.32:.0f}" ry="{h*0.75:.0f}" fill="url(#glowV)">
+  <ellipse cx="{w*0.82:.0f}" cy="0" rx="{w*0.32:.0f}" ry="{h*0.75:.0f}" fill="url(#glowV)" opacity="{strength}">
     <animate attributeName="cx" values="{w*0.82:.0f};{w*0.72:.0f};{w*0.82:.0f}" dur="14s" repeatCount="indefinite"/>
   </ellipse>
-  <ellipse cx="{w*0.98:.0f}" cy="{h:.0f}" rx="{w*0.25:.0f}" ry="{h*0.6:.0f}" fill="url(#glowC)">
+  <ellipse cx="{w*0.98:.0f}" cy="{h:.0f}" rx="{w*0.25:.0f}" ry="{h*0.6:.0f}" fill="url(#glowC)" opacity="{strength}">
     <animate attributeName="cy" values="{h};{h*0.85:.0f};{h}" dur="11s" repeatCount="indefinite"/>
   </ellipse>"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">
@@ -195,11 +195,11 @@ def hero(d):
 
 
 def stats(d):
-    w, h = 1200, 330
+    w, h = 1200, 350
     ys = d["per_year"]
     top = max(ys.values()) or 1
     n = len(ys)
-    bw, gap, base, hmax = 56, 22, 268, 150
+    bw, gap, base, hmax = 64, 26, 292, 140
     x0 = 64
     bars = ""
     for i, (y, c) in enumerate(ys.items()):
@@ -235,7 +235,7 @@ def stats(d):
   <text x="64" y="64" font-family="{SANS}" font-size="13" font-weight="600" fill="{DIM}" letter-spacing="1.6">CONTRIBUTIONS BY YEAR</text>
   <text x="64" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">Public + private · <tspan fill="{TEXT}" font-weight="600">{d['active_days']}</tspan> active days this year · current streak <tspan fill="{TEXT}" font-weight="600">{d['streak']}d</tspan></text>
   {bars}
-  <line x1="640" y1="48" x2="640" y2="292" stroke="#ffffff" stroke-opacity=".06"/>
+  <line x1="640" y1="48" x2="640" y2="310" stroke="#ffffff" stroke-opacity=".06"/>
   <text x="{lx}" y="64" font-family="{SANS}" font-size="13" font-weight="600" fill="{DIM}" letter-spacing="1.6">LANGUAGES · ALL REPOS</text>
   <text x="{lx}" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">By code size across {d['repos']} repositories</text>
   <g clip-path="url(#lang)">{seg}</g>
@@ -279,7 +279,7 @@ def project(p):
   <text x="558" y="50" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{DIM}" letter-spacing="1.2">{status}</text>
   {desc}
   {tag_svg}"""
-    return frame(w, h, body)
+    return frame(w, h, body, strength=0.45)
 
 
 def footer():
@@ -290,6 +290,41 @@ def footer():
     return frame(w, h, body)
 
 
+LINKS = [
+    ("linkedin", "LinkedIn", "in/nikhil-tomar"),
+    ("email", "Email", "nikhiltomar2690@gmail"),
+    ("resume", "Résumé", "view experience"),
+]
+
+
+def button(key, label, hint):
+    w, h = 220, 56
+    body = f"""
+  <circle cx="26" cy="28" r="4" fill="url(#acc)"/>
+  <text x="42" y="25" font-family="{SANS}" font-size="15" font-weight="600" fill="{TEXT}">{escape(label)}</text>
+  <text x="42" y="42" font-family="{MONO}" font-size="10.5" fill="{DIM}">{escape(hint)}</text>
+  <text x="196" y="34" text-anchor="end" font-family="{SANS}" font-size="16" fill="{A1}">↗</text>"""
+    return frame(w, h, body, glow=False).replace('rx="20"', 'rx="14"').replace('rx="19.5"', 'rx="13.5"')
+
+
+OSS = [
+    ("leetcode", "leetcode-api-docker", "Self-hostable LeetCode data API", "TypeScript · Docker"),
+    ("passwordless", "passwordless-auth", "Magic-link + JWT auth flow", "Node · Express · JWT"),
+    ("mentorship", "devsunite_mentorship_api", "Mentorship booking API", "TypeScript · Node"),
+    ("cryptoniks", "CryptoNiks", "Crypto market dashboard", "React · Chart.js"),
+]
+
+
+def oss(key, name, desc, stack):
+    w, h = 590, 110
+    body = f"""
+  <text x="28" y="44" font-family="{MONO}" font-size="16" font-weight="600" fill="{TEXT}">{escape(name)}</text>
+  <text x="28" y="72" font-family="{SANS}" font-size="14" fill="{MUTED}">{escape(desc)}</text>
+  <text x="28" y="92" font-family="{MONO}" font-size="11" fill="{DIM}">{escape(stack)}</text>
+  <text x="560" y="46" text-anchor="end" font-family="{SANS}" font-size="18" fill="{A1}">↗</text>"""
+    return frame(w, h, body, glow=False)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     d = fetch()
@@ -298,6 +333,10 @@ def main():
     for p in PROJECTS:
         (OUT / f"project-{p[0]}.svg").write_text(project(p))
     (OUT / "footer.svg").write_text(footer())
+    for k, l, hint in LINKS:
+        (OUT / f"btn-{k}.svg").write_text(button(k, l, hint))
+    for k, n, de, st in OSS:
+        (OUT / f"oss-{k}.svg").write_text(oss(k, n, de, st))
     print(json.dumps({k: v for k, v in d.items() if k != "langs"}), d["langs"])
 
 
