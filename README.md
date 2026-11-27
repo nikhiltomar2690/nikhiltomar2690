@@ -15,6 +15,12 @@
 
 <br/><br/>
 
+<p align="center">
+  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/contact.svg" width="100%" alt="Let's build something worth shipping" /></a>
+</p>
+
+<br/>
+
 <img src="./assets/h-numbers.svg" width="100%" alt="By the numbers" />
 <img src="./assets/numbers.svg" width="100%" alt="Contributions per year and languages across all repositories" />
 
@@ -30,9 +36,3 @@
 
 <img src="./assets/h-stack.svg" width="100%" alt="Stack" />
 <img src="./assets/skills.svg" width="100%" alt="Languages, frontend, backend, AI and infra" />
-
-<br/><br/>
-
-<p align="center">
-  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/contact.svg" width="100%" alt="Let's build something worth shipping" /></a>
-</p>
