@@ -31,8 +31,8 @@
   <text x="446" y="170" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="70" font-weight="800" fill="url(#pink)" letter-spacing="-3">Nikhil Tomar</text>
   <text x="450" y="210" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#d4d4d4" letter-spacing="1">Full-stack AI engineer</text>
 
-  <text x="450" y="258" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#c4c4c4">I design, build and ship AI products end to end —</text>
-  <text x="450" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#c4c4c4">from <tspan fill="#ffffff" font-weight="600">LLM agents</tspan> to the apps people use every day.</text>
+  <text x="450" y="258" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#c4c4c4">I build AI products end to end — LLM agents to full apps.</text>
+  <text x="450" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" fill="#c4c4c4">Solo-built, and they have pulled <tspan fill="#ffffff" font-weight="600">1M+ visits</tspan>.</text>
 
   <g font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#8a8a8a">
     <text x="450" y="334"><tspan fill="#ffffff">now   </tspan>AI hiring platform for tech teams</text>
@@ -41,11 +41,11 @@
 
   <line x1="450" y1="384" x2="1140" y2="384" stroke="#ffffff" stroke-opacity=".12"/>
   <line x1="450" y1="384" x2="560" y2="384" stroke="url(#pink)"/>
-  <text x="450" y="430" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">1,944</text>
-  <text x="450" y="452" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">lifetime contributions</text><text x="680" y="430" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">1,456</text>
-  <text x="680" y="452" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">in the last year</text><text x="910" y="430" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">197</text>
-  <text x="910" y="452" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">pull requests</text><text x="450" y="496" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">69</text>
-  <text x="450" y="518" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">repositories</text><text x="680" y="496" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">77%</text>
+  <text x="450" y="430" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">1M+</text>
+  <text x="450" y="452" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">visits · built solo</text><text x="680" y="430" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">1,945</text>
+  <text x="680" y="452" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">lifetime contributions</text><text x="910" y="430" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">1,457</text>
+  <text x="910" y="452" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">in the last year</text><text x="450" y="496" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">197</text>
+  <text x="450" y="518" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">pull requests</text><text x="680" y="496" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">77%</text>
   <text x="680" y="518" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">TypeScript</text><text x="910" y="496" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff" letter-spacing="-.5">24d</text>
   <text x="910" y="518" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#d4d4d4">current streak</text>
 </g>

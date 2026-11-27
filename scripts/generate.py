@@ -161,10 +161,10 @@ def hero(d):
     iw = 382
     top_lang = d["langs"][0]
     metrics = [
+        ("1M+", "visits · built solo"),
         (fmt(d["lifetime"]), "lifetime contributions"),
         (fmt(d["last_year"]), "in the last year"),
         (fmt(d["prs"]), "pull requests"),
-        (str(d["repos"]), "repositories"),
         (f"{top_lang[1]:.0f}%", top_lang[0]),
         (f"{d['streak']}d", "current streak"),
     ]
@@ -183,8 +183,8 @@ def hero(d):
   <text x="446" y="170" font-family="{SANS}" font-size="70" font-weight="800" fill="url(#pink)" letter-spacing="-3">Nikhil Tomar</text>
   <text x="450" y="210" font-family="{TYPE}" font-size="17" fill="{PINK2}" letter-spacing="1">Full-stack AI engineer</text>
 
-  <text x="450" y="258" font-family="{SANS}" font-size="20" fill="{MUTED}">I design, build and ship AI products end to end —</text>
-  <text x="450" y="286" font-family="{SANS}" font-size="20" fill="{MUTED}">from <tspan fill="{TEXT}" font-weight="600">LLM agents</tspan> to the apps people use every day.</text>
+  <text x="450" y="258" font-family="{SANS}" font-size="20" fill="{MUTED}">I build AI products end to end — LLM agents to full apps.</text>
+  <text x="450" y="286" font-family="{SANS}" font-size="20" fill="{MUTED}">Solo-built, and they have pulled <tspan fill="{TEXT}" font-weight="600">1M+ visits</tspan>.</text>
 
   <g font-family="{TYPE}" font-size="14" fill="{DIM}">
     <text x="450" y="334"><tspan fill="{PINK}">now   </tspan>AI hiring platform for tech teams</text>
@@ -212,7 +212,7 @@ def plain(w, h, body):
 
 
 SECTIONS = [
-    ("work", "01", "Selected work", "2024 — now"),
+    ("work", "01", "Selected work", "1M+ visits · built solo"),
     ("numbers", "02", "By the numbers", "public + private"),
     ("stack", "03", "Stack", "daily drivers"),
 ]
@@ -377,13 +377,13 @@ def main():
     for old in OUT.glob("*"):
         old.unlink()
     d = fetch()
-    (OUT / "intro.svg").write_text(hero(d))
+    (OUT / "intro2.svg").write_text(hero(d))
     (OUT / "projects.svg").write_text(projects())
     (OUT / "numbers.svg").write_text(stats(d))
     (OUT / "skills.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
-        (OUT / f"h-{s[0]}.svg").write_text(section(*s))
+        (OUT / f"h2-{s[0]}.svg").write_text(section(*s))
     for k, label in LINKS:
         (OUT / f"link-{k}.svg").write_text(link(label))
     print(json.dumps({k: v for k, v in d.items() if k != "langs"}))

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/intro.svg" width="100%" alt="Nikhil Tomar — full-stack AI engineer" />
+  <img src="./assets/intro2.svg" width="100%" alt="Nikhil Tomar — full-stack AI engineer" />
 </p>
 
 <p>
@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="./assets/h-work.svg" width="100%" alt="Selected work" />
+<img src="./assets/h2-work.svg" width="100%" alt="Selected work" />
 <img src="./assets/projects.svg" width="100%" alt="DevsUnite Hiring, DevsUnite, FitVoice, JobSniper" />
 
 <br/><br/>
@@ -21,7 +21,7 @@
 
 <br/>
 
-<img src="./assets/h-numbers.svg" width="100%" alt="By the numbers" />
+<img src="./assets/h2-numbers.svg" width="100%" alt="By the numbers" />
 <img src="./assets/numbers.svg" width="100%" alt="Contributions per year and languages across all repositories" />
 
 <p align="center">
@@ -34,5 +34,5 @@
 
 <br/>
 
-<img src="./assets/h-stack.svg" width="100%" alt="Stack" />
+<img src="./assets/h2-stack.svg" width="100%" alt="Stack" />
 <img src="./assets/skills.svg" width="100%" alt="Languages, frontend, backend, AI and infra" />
