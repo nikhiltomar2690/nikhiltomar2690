@@ -199,7 +199,7 @@ def stats(d):
     ys = d["per_year"]
     top = max(ys.values()) or 1
     n = len(ys)
-    bw, gap, base, hmax = 64, 26, 292, 140
+    bw, gap, base, hmax = 64, 26, 292, 118
     x0 = 64
     bars = ""
     for i, (y, c) in enumerate(ys.items()):
