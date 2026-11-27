@@ -228,35 +228,63 @@ def section(key, num, title, aside):
 
 
 PROJECTS = [
-    ("DevsUnite Hiring", "AI recruiting agents — a role brief in, a vetted shortlist out.",
-     "TypeScript · Postgres · LLM agents", "In development"),
-    ("DevsUnite", "Developer community: jobs, mentorship and learning roadmaps.",
-     "Next.js · TypeScript · Node", "Live"),
-    ("FitVoice", "Voice-first fitness tracker; speech becomes structured logs.",
-     "Android · TypeScript · OpenRouter", "Beta"),
-    ("JobSniper", "Job-intelligence engine that scrapes, dedupes and ranks roles.",
-     "Python · Docker", "Active"),
+    ("DevsUnite Hiring", "In development", False,
+     ["AI recruiting agents: a one-line role brief in,", "a vetted, contacted shortlist out."],
+     ["brief", "source", "vet", "outreach", "interview"],
+     ["typescript", "nodejs", "postgresql", "llm"]),
+    ("DevsUnite", "Live", True,
+     ["Developer community platform: jobs,", "mentorship and learning roadmaps."],
+     ["discover", "learn", "mentor", "get hired"],
+     ["nextjs", "typescript", "nodejs", "mongodb"]),
+    ("FitVoice", "Beta", False,
+     ["Voice-first fitness tracker. Talk, and LLMs", "turn speech into structured workout logs."],
+     ["speak", "transcribe", "structure", "log"],
+     ["android", "typescript", "llm"]),
+    ("JobSniper", "Active", False,
+     ["Job-intelligence engine that scrapes,", "dedupes and ranks roles across boards."],
+     ["scrape", "dedupe", "rank", "alert"],
+     ["python", "docker"]),
 ]
 
 
 def projects():
-    rh = 118
-    w, h = 1200, rh * len(PROJECTS) + 2
-    rows = ""
-    for i, (name, desc, stack, status) in enumerate(PROJECTS):
-        y = i * rh
-        live = status == "Live"
-        dot = (f'<circle cx="{1200 - len(status) * 8.6 - 14:.0f}" cy="{y+41}" r="3.5" fill="{TEXT}"/>' if live else
-               f'<circle cx="{1200 - len(status) * 8.6 - 14:.0f}" cy="{y+41}" r="3.5" stroke="{DIM}" stroke-width="1.2"/>')
-        rows += f"""
-  <text x="0" y="{y+46}" font-family="{MONO}" font-size="13" fill="{DIM}">{i+1:02d}</text>
-  <text x="80" y="{y+50}" font-family="{SANS}" font-size="32" font-weight="700" fill="{TEXT}" letter-spacing="-1">{escape(name)}</text>
-  <text x="80" y="{y+84}" font-family="{SANS}" font-size="17" fill="{MUTED}">{escape(desc)}</text>
-  <text x="1200" y="{y+46}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{TEXT}" letter-spacing="1">{escape(status.upper())}</text>
-  {dot}
-  <text x="1200" y="{y+84}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{DIM}">{escape(stack)}</text>
-  <line x1="0" y1="{y+rh-.5}" x2="1200" y2="{y+rh-.5}" stroke="{LINE}"/>"""
-    return plain(w, h, rows)
+    cw, ch = 600, 330
+    w, h = 1200, ch * 2
+    body = f'<line x1="600.5" y1="0" x2="600.5" y2="{h}" stroke="{LINE}"/><line x1="0" y1="{ch}.5" x2="1200" y2="{ch}.5" stroke="{LINE}"/>'
+    for i, (name, status, live, desc, flow, stack) in enumerate(PROJECTS):
+        ox = (i % 2) * cw + (0 if i % 2 == 0 else 40)
+        oy = (i // 2) * ch + 36
+        inner = cw - 46
+        dot = (f'<circle cx="{ox+inner-len(status)*8.4-14:.0f}" cy="{oy-4}" r="3.5" fill="{TEXT}"/>' if live else
+               f'<circle cx="{ox+inner-len(status)*8.4-14:.0f}" cy="{oy-4}" r="3.5" stroke="{DIM}" stroke-width="1.2"/>')
+        body += f'<text x="{ox}" y="{oy}" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">{i+1:02d}</text>'
+        body += f'<text x="{ox+inner}" y="{oy}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{TEXT}" letter-spacing="1.5">{escape(status.upper())}</text>{dot}'
+        body += f'<text x="{ox-2}" y="{oy+48}" font-family="{SANS}" font-size="34" font-weight="700" fill="{TEXT}" letter-spacing="-1.2">{escape(name)}</text>'
+        for k, line in enumerate(desc):
+            body += f'<text x="{ox}" y="{oy+82+k*23}" font-family="{SANS}" font-size="16" fill="{MUTED}">{escape(line)}</text>'
+        # mini pipeline
+        ry = oy + 160
+        rx0, rx1 = ox + 6, ox + inner - 6
+        step = (rx1 - rx0) / (len(flow) - 1)
+        body += f'<line x1="{rx0}" y1="{ry}" x2="{rx1}" y2="{ry}" stroke="{LINE}" stroke-width="1.5"/>'
+        body += (f'<line x1="{rx0}" y1="{ry}" x2="{rx1}" y2="{ry}" stroke="{TEXT}" stroke-width="1.5" stroke-dasharray="70 {inner+70:.0f}">'
+                 f'<animate attributeName="stroke-dashoffset" from="70" to="-{inner:.0f}" dur="{3.5 + i*0.4:.1f}s" repeatCount="indefinite"/></line>')
+        for j, st in enumerate(flow):
+            sx = rx0 + j * step
+            anchor = "start" if j == 0 else ("end" if j == len(flow) - 1 else "middle")
+            body += f'<circle cx="{sx:.1f}" cy="{ry}" r="4" fill="{BG}" stroke="{TEXT}" stroke-width="1.5"/>'
+            body += f'<text x="{sx:.1f}" y="{ry+24}" text-anchor="{anchor}" font-family="{MONO}" font-size="12" fill="{MUTED}">{escape(st)}</text>'
+        # stack logos + private note
+        ly = oy + 212
+        for j, key in enumerate(stack):
+            tx = ox + j * 46
+            body += f'<rect x="{tx}" y="{ly}" width="38" height="38" rx="9" fill="#ffffff"/>'
+            if key == "llm":
+                body += llm_icon(tx, ly, 38)
+            else:
+                body += f'<image href="{logo_uri(key)}" x="{tx+7}" y="{ly+7}" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>'
+        body += f'<text x="{ox+inner}" y="{ly+24}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{DIM}" letter-spacing="1">PRIVATE REPO</text>'
+    return plain(w, h, body)
 
 
 def stats(d):
@@ -415,7 +443,7 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "projects.svg").write_text(projects())
+    (OUT / "work.svg").write_text(projects())
     (OUT / "build.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
