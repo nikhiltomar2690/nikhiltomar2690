@@ -33,14 +33,6 @@
 
 <br/><br/>
 
-<img src="./assets/h-oss.svg" width="100%" alt="Open source" />
-<a href="https://github.com/nikhiltomar2690/leetcode-api-docker"><img src="./assets/repo-leetcode.svg" width="100%" alt="leetcode-api-docker" /></a>
-<a href="https://github.com/nikhiltomar2690/passwordless-auth"><img src="./assets/repo-passwordless.svg" width="100%" alt="passwordless-auth" /></a>
-<a href="https://github.com/nikhiltomar2690/devsunite_mentorship_api"><img src="./assets/repo-mentorship.svg" width="100%" alt="devsunite_mentorship_api" /></a>
-<a href="https://cryptoniks.netlify.app/"><img src="./assets/repo-cryptoniks.svg" width="100%" alt="CryptoNiks" /></a>
-
-<br/><br/>
-
 <p align="center">
   <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/contact.svg" width="100%" alt="Let's build something worth shipping" /></a>
 </p>

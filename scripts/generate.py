@@ -215,7 +215,6 @@ SECTIONS = [
     ("work", "01", "Selected work", "2024 — now"),
     ("numbers", "02", "By the numbers", "public + private"),
     ("stack", "03", "Stack", "daily drivers"),
-    ("oss", "04", "Open source", "on GitHub"),
 ]
 
 
@@ -387,8 +386,6 @@ def main():
         (OUT / f"h-{s[0]}.svg").write_text(section(*s))
     for k, label in LINKS:
         (OUT / f"link-{k}.svg").write_text(link(label))
-    for i, (k, n, de, st) in enumerate(OSS, 1):
-        (OUT / f"repo-{k}.svg").write_text(oss(i, n, de, st))
     print(json.dumps({k: v for k, v in d.items() if k != "langs"}))
 
 
