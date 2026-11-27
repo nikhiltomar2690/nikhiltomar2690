@@ -7,7 +7,7 @@
 </p> <br>
 
 <p>
-<img align="left" src="assets/top.svg" width="300" alt="top art" />
+<img align="left" src="assets/top.jpg" width="300" alt="jjk art" />
 
 ```
 nikhil@github
@@ -17,7 +17,7 @@ nikhil@github
 🌱 Now: agentic B2B hiring platform
 💫 TypeScript · Next.js · Node · Python
 📊 1,900+ contributions · 190+ PRs
-∞  Jujutsu Kaisen enjoyer, team Gojo
+∞  Jujutsu Kaisen enjoyer, domain expansion pending
 ☕ Ask me about MERN, DSA, LLM agents
 ```
 </p>
@@ -126,7 +126,7 @@ CSS             ░░░░░░░░░░░░░░░░░░░░░�
 
 <h2 align="center"> 🇨‌🇴‌🇳‌🇹‌🇦‌🇨‌🇹‌ 🇲‌🇪‌ </h2>
 <div align="center">
-  <img src="assets/bottom.svg" align="left" width="300px" height="auto" alt="bottom art">
+  <img src="assets/bottom.jpg" align="left" width="300px" height="auto" alt="jjk art">
 </div>
 <br>
 
