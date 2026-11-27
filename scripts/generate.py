@@ -213,7 +213,7 @@ def plain(w, h, body):
 
 SECTIONS = [
     ("work", "01", "Selected work", "1M+ visits · built solo"),
-    ("stack", "02", "Stack", "daily drivers"),
+    ("stack", "02", "How I build", "production stack"),
 ]
 
 
@@ -305,19 +305,57 @@ def logo_uri(name):
     return "data:image/svg+xml;base64," + base64.b64encode((LOGOS / f"{name}.svg").read_bytes()).decode()
 
 
+FLOW = [
+    ("Interface", ["nextjs", "react", "tailwindcss"], ["Next.js apps people use", "every day, built to ship fast."]),
+    ("API", ["nodejs", "express", "typescript"], ["Typed Node services —", "auth, queues, integrations."]),
+    ("Agents", ["llm", "python"], ["LLM agents that source,", "reason and act on their own."]),
+    ("Data", ["postgresql", "redis", "mongodb"], ["Postgres for truth,", "Redis for speed."]),
+    ("Ship", ["docker", "vercel", "amazonwebservices"], ["Containerised, CI-tested,", "deployed to Vercel and AWS."]),
+]
+ALSO = "JavaScript · Kotlin · Java · Redux · Vite · Google Cloud · GitHub Actions · OpenRouter"
+
+LLM_TILE = ('<path d="M{cx} {cy0} C{cx} {cy1} {cx1} {cy} {cx2} {cy} C{cx1} {cy} {cx} {cy3} {cx} {cy4} '
+            'C{cx} {cy3} {cx3} {cy} {cx4} {cy} C{cx3} {cy} {cx} {cy1} {cx} {cy0} Z" fill="#111111"/>')
+
+
+def llm_icon(x, y, size=48):
+    cx, cy = x + size / 2, y + size / 2
+    r = size * 0.30
+    star = LLM_TILE.format(cx=cx, cy=cy, cy0=cy - r, cy1=cy - r * 0.2, cy3=cy + r * 0.2, cy4=cy + r,
+                           cx1=cx + r * 0.2, cx2=cx + r, cx3=cx - r * 0.2, cx4=cx - r)
+    sx, sy, sr = x + size * 0.74, y + size * 0.26, size * 0.10
+    small = LLM_TILE.format(cx=sx, cy=sy, cy0=sy - sr, cy1=sy - sr * 0.2, cy3=sy + sr * 0.2, cy4=sy + sr,
+                            cx1=sx + sr * 0.2, cx2=sx + sr, cx3=sx - sr * 0.2, cx4=sx - sr)
+    return star + small
+
+
 def tools():
-    w, h = 1200, 440
-    cols = ""
-    for c, (head, items) in enumerate(TOOLS):
-        x = c * 310
-        cols += f'<text x="{x}" y="22" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">{escape(head.upper())}</text>'
-        cols += f'<line x1="{x}" y1="38.5" x2="{x+280}" y2="38.5" stroke="{LINE}"/>'
-        for i, (label, key) in enumerate(items):
-            y = 62 + i * 74
-            cols += f"""<rect x="{x}" y="{y}" width="54" height="54" rx="13" fill="#ffffff"/>
-  <image href="{logo_uri(key)}" x="{x+11}" y="{y+11}" width="32" height="32" preserveAspectRatio="xMidYMid meet"/>
-  <text x="{x+72}" y="{y+34}" font-family="{SANS}" font-size="19" font-weight="500" fill="{TEXT}">{escape(label)}</text>"""
-    return plain(w, h, cols)
+    w, h = 1200, 360
+    col = 240
+    body = ""
+    for i, (title, logos, lines) in enumerate(FLOW):
+        x = i * col
+        body += f'<text x="{x}" y="22" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">{i+1:02d} — {escape(title.upper())}</text>'
+        for j, key in enumerate(logos):
+            tx, ty = x + j * 56, 44
+            body += f'<rect x="{tx}" y="{ty}" width="48" height="48" rx="11" fill="#ffffff"/>'
+            if key == "llm":
+                body += llm_icon(tx, ty)
+            else:
+                body += f'<image href="{logo_uri(key)}" x="{tx+9}" y="{ty+9}" width="30" height="30" preserveAspectRatio="xMidYMid meet"/>'
+        body += f'<circle cx="{x+4}" cy="128" r="4" fill="{TEXT}"/>'
+        body += f'<text x="{x}" y="172" font-family="{SANS}" font-size="24" font-weight="700" fill="{TEXT}" letter-spacing="-.5">{escape(title)}</text>'
+        for k, line in enumerate(lines):
+            body += f'<text x="{x}" y="{200 + k*22}" font-family="{SANS}" font-size="15" fill="{MUTED}">{escape(line)}</text>'
+    # flow rail with a travelling pulse
+    body += f'<line x1="4" y1="128" x2="1200" y2="128" stroke="{LINE}" stroke-width="1.5"/>'
+    body += f'<line x1="4" y1="128" x2="1200" y2="128" stroke="{TEXT}" stroke-width="1.5" stroke-dasharray="120 1100" opacity=".9"><animate attributeName="stroke-dashoffset" from="120" to="-1100" dur="5s" repeatCount="indefinite"/></line>'
+    for i in range(1, len(FLOW)):
+        body += f'<text x="{i*col - 22}" y="133" font-family="{SANS}" font-size="16" fill="{DIM}">→</text>'
+    body += f'<line x1="0" y1="268.5" x2="1200" y2="268.5" stroke="{LINE}"/>'
+    body += f'<text x="0" y="308" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">ALSO</text>'
+    body += f'<text x="72" y="308" font-family="{SANS}" font-size="16" fill="{MUTED}">{escape(ALSO)}</text>'
+    return plain(w, h, body)
 
 
 LINKS = [
@@ -378,10 +416,10 @@ def main():
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
     (OUT / "projects.svg").write_text(projects())
-    (OUT / "skills.svg").write_text(tools())
+    (OUT / "build.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
-        (OUT / f"h3-{s[0]}.svg").write_text(section(*s))
+        (OUT / f"h4-{s[0]}.svg").write_text(section(*s))
     for k, label in LINKS:
         (OUT / f"link-{k}.svg").write_text(link(label))
     print(json.dumps({k: v for k, v in d.items() if k != "langs"}))

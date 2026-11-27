@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="./assets/h3-work.svg" width="100%" alt="Selected work" />
+<img src="./assets/h4-work.svg" width="100%" alt="Selected work" />
 <img src="./assets/projects.svg" width="100%" alt="DevsUnite Hiring, DevsUnite, FitVoice, JobSniper" />
 
 <br/><br/>
@@ -21,5 +21,5 @@
 
 <br/>
 
-<img src="./assets/h3-stack.svg" width="100%" alt="Stack" />
-<img src="./assets/skills.svg" width="100%" alt="Languages, frontend, backend, AI and infra" />
+<img src="./assets/h4-stack.svg" width="100%" alt="How I build" />
+<img src="./assets/build.svg" width="100%" alt="Interface, API, agents, data, ship — production stack" />
