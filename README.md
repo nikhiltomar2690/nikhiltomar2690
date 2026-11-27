@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Nikhil Tomar — full-stack engineer shipping AI-powered products" />
+  <img src="./assets/hero.svg" width="100%" alt="Domain Expansion — Nikhil Tomar, special-grade full-stack engineer" />
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <br/>
 
-### &nbsp;What I'm building
+<img src="./assets/section-techniques.svg" width="100%" alt="Cursed Techniques — what I'm building" />
 
 <p align="center">
   <img src="./assets/project-hiring.svg" width="49%" alt="DevsUnite Hiring — AI recruiting agents" />
@@ -23,7 +23,7 @@
 
 <br/>
 
-### &nbsp;By the numbers
+<img src="./assets/section-energy.svg" width="100%" alt="Cursed Energy — contributions and languages" />
 
 <p align="center">
   <img src="./assets/stats.svg" width="100%" alt="Contributions by year and languages across all repositories" />
@@ -39,17 +39,15 @@
 
 <br/>
 
-### &nbsp;Toolkit
+<img src="./assets/section-tools.svg" width="100%" alt="Cursed Tools — my stack" />
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,nextjs,react,nodejs,express,python,kotlin,java,cpp&theme=dark&perline=9" />
-  <br/><br/>
-  <img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,prisma,docker,aws,gcp,vercel,figma&theme=dark&perline=9" />
+  <img src="./assets/tools.svg" width="100%" alt="Languages, frontend, backend, AI and infra tools" />
 </p>
 
 <br/>
 
-### &nbsp;Open source
+<img src="./assets/section-vows.svg" width="100%" alt="Binding Vows — open source" />
 
 <p align="center">
   <a href="https://github.com/nikhiltomar2690/leetcode-api-docker"><img src="./assets/oss-leetcode.svg" width="49%" alt="leetcode-api-docker" /></a>
@@ -63,5 +61,5 @@
 <br/>
 
 <p align="center">
-  <img src="./assets/footer.svg" width="100%" alt="Let's build something worth shipping" />
+  <img src="./assets/footer.svg" width="100%" alt="Throughout heaven and earth, I alone ship to production" />
 </p>

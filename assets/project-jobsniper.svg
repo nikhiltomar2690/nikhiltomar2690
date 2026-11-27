@@ -1,37 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="590" height="250" viewBox="0 0 590 250" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="260" viewBox="0 0 590 260" fill="none">
 <defs>
-  <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#f4f4f5"/><stop offset="1" stop-color="#71717a"/>
-  </linearGradient>
-  <radialGradient id="glowV"><stop offset="0" stop-color="#f4f4f5" stop-opacity=".55"/><stop offset="1" stop-color="#f4f4f5" stop-opacity="0"/></radialGradient>
-  <radialGradient id="glowC"><stop offset="0" stop-color="#71717a" stop-opacity=".35"/><stop offset="1" stop-color="#71717a" stop-opacity="0"/></radialGradient>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" fill-opacity=".09"/></pattern>
-  <radialGradient id="fade" cx=".7" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  <mask id="dotmask"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
-  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/>
-  </linearGradient>
-  <clipPath id="clip"><rect width="590" height="250" rx="20"/></clipPath>
+  <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#fff" fill-opacity=".035"/></pattern>
+  <radialGradient id="voidglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bloodglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e11d2a" stop-opacity=".22"/><stop offset="1" stop-color="#e11d2a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8a8580"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#e11d2a" stop-opacity=".35"/></linearGradient>
+  <clipPath id="clip"><rect width="590" height="260" rx="18"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
-  <rect width="590" height="250" fill="#09090b"/>
-  <rect width="590" height="250" fill="url(#dots)" mask="url(#dotmask)"/>
-  <ellipse cx="484" cy="0" rx="189" ry="188" fill="url(#glowV)" opacity="0.45">
-    <animate attributeName="cx" values="484;425;484" dur="14s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="578" cy="250" rx="148" ry="150" fill="url(#glowC)" opacity="0.45">
-    <animate attributeName="cy" values="250;212;250" dur="11s" repeatCount="indefinite"/>
-  </ellipse>
+  <rect width="590" height="260" fill="#050505"/>
+  <rect width="590" height="260" fill="url(#grain)"/>
 
-  <rect x="32" y="34" width="4" height="40" rx="2" fill="url(#acc)"/>
-  <text x="50" y="54" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fafafa" letter-spacing="-.6">JobSniper</text>
-  <text x="50" y="76" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="url(#acc)" font-weight="500">Job-intelligence engine</text>
-  <text x="558" y="50" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717a" letter-spacing="1.2">PRIVATE · ACTIVE</text>
-  <text x="32" y="124" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a1a1aa">Scrapes, dedupes and ranks openings across</text><text x="32" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a1a1aa">job boards so the right roles surface first.</text><text x="32" y="172" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a1a1aa">Dockerised and schedule-driven.</text>
-  <rect x="32" y="196" width="60" height="26" rx="13" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".08"/>
-    <text x="62" y="213" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a1a1aa">Python</text><rect x="100.4" y="196" width="60" height="26" rx="13" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".08"/>
-    <text x="131" y="213" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a1a1aa">Docker</text><rect x="168.8" y="196" width="75" height="26" rx="13" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".08"/>
-    <text x="206" y="213" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a1a1aa">Scraping</text>
+  <ellipse cx="520" cy="60" rx="200" ry="150" fill="url(#bloodglow)" opacity=".7"/>
+  <text x="566" y="236" text-anchor="end" font-family="'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', 'Noto Serif CJK JP', 'MS Mincho', serif" font-size="190" font-weight="700" fill="#fff" fill-opacity=".045">狙</text>
+  <line x1="400" y1="26" x2="527.2" y2="105.5" stroke="#e11d2a" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="150" stroke-dashoffset="150" opacity=".9">
+      <animate attributeName="stroke-dashoffset" values="150;0;0;-150" keyTimes="0;.08;.85;1" dur="7s" begin="2.4s" repeatCount="indefinite"/></line>
+  <g transform="translate(32,30) rotate(-5 20.0 20.0)">
+    <rect width="40" height="40" rx="4.8" fill="#e11d2a"/>
+    <rect x="3" y="3" width="34" height="34" rx="3.2" stroke="#050505" stroke-opacity=".55" stroke-width="1.2"/>
+    <text x="20.0" y="28.799999999999997" text-anchor="middle" font-family="'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', 'Noto Serif CJK JP', 'MS Mincho', serif" font-size="25" font-weight="700" fill="#050505">狙</text>
+  </g>
+  <text x="86" y="52" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f5f4" letter-spacing="-.6">JobSniper</text>
+  <text x="86" y="74" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e11d2a">Technique: Precision Hunt</text>
+  <rect x="494" y="32" width="64" height="22" rx="3" stroke="#e11d2a" stroke-opacity=".7"/>
+  <text x="526" y="47" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#e11d2a" letter-spacing="1.2">GRADE 1</text>
+  <text x="32" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a8a29e">Scrapes, dedupes and ranks openings across</text><text x="32" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a8a29e">job boards so the right roles surface first.</text><text x="32" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a8a29e">Dockerised and schedule-driven.</text>
+  <rect x="32" y="206" width="60" height="26" rx="4" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".1"/>
+    <text x="62" y="223" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a8a29e">Python</text><rect x="100.4" y="206" width="60" height="26" rx="4" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".1"/>
+    <text x="131" y="223" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a8a29e">Docker</text><rect x="168.8" y="206" width="75" height="26" rx="4" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".1"/>
+    <text x="206" y="223" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a8a29e">Scraping</text>
 </g>
-<rect x=".5" y=".5" width="589" height="249" rx="19.5" stroke="url(#edge)"/>
+<rect x=".5" y=".5" width="589" height="259" rx="17.5" stroke="url(#edge)"/>
 </svg>
