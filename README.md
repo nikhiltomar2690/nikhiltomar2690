@@ -139,8 +139,14 @@ Browser extension that automates LinkedIn profile-image updates.<br/>
   <img src="https://streak-stats.demolab.com?user=nikhiltomar2690&theme=tokyonight&hide_border=true&background=0d1117&ring=a78bfa&fire=a78bfa&currStreakLabel=a78bfa" />
 </p>
 
+<h2 align="center">🐍 Contribution Snake</h2>
+
 <p align="center">
-  <img width="100%" src="https://ghchart.rshah.org/7c3aed/nikhiltomar2690" alt="Contribution chart" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nikhiltomar2690/nikhiltomar2690/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nikhiltomar2690/nikhiltomar2690/output/github-snake.svg" />
+    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/nikhiltomar2690/nikhiltomar2690/output/github-snake-dark.svg" width="100%" />
+  </picture>
 </p>
 
 <!-- ═══════════════════════════  QUOTE  ═══════════════════════════ -->
