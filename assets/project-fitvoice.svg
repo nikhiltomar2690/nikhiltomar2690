@@ -11,19 +11,11 @@
   <rect width="590" height="260" fill="#050505"/>
   <rect width="590" height="260" fill="url(#grain)"/>
 
-  <ellipse cx="520" cy="60" rx="200" ry="150" fill="url(#bloodglow)" opacity=".7"/>
+  <ellipse cx="520" cy="60" rx="200" ry="150" fill="url(#bloodglow)" opacity=".35"/>
   <text x="566" y="236" text-anchor="end" font-family="'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', 'Noto Serif CJK JP', 'MS Mincho', serif" font-size="190" font-weight="700" fill="#fff" fill-opacity=".045">声</text>
-  <line x1="400" y1="26" x2="527.2" y2="105.5" stroke="#e11d2a" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="150" stroke-dashoffset="150" opacity=".9">
-      <animate attributeName="stroke-dashoffset" values="150;0;0;-150" keyTimes="0;.08;.85;1" dur="7s" begin="2.3s" repeatCount="indefinite"/></line>
-  <g transform="translate(32,30) rotate(-5 20.0 20.0)">
-    <rect width="40" height="40" rx="4.8" fill="#e11d2a"/>
-    <rect x="3" y="3" width="34" height="34" rx="3.2" stroke="#050505" stroke-opacity=".55" stroke-width="1.2"/>
-    <text x="20.0" y="28.799999999999997" text-anchor="middle" font-family="'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', 'Noto Serif CJK JP', 'MS Mincho', serif" font-size="25" font-weight="700" fill="#050505">声</text>
-  </g>
-  <text x="86" y="52" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f5f4" letter-spacing="-.6">FitVoice</text>
-  <text x="86" y="74" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#e11d2a">Technique: Voice Command</text>
-  <rect x="494" y="32" width="64" height="22" rx="3" stroke="#e11d2a" stroke-opacity=".7"/>
-  <text x="526" y="47" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#e11d2a" letter-spacing="1.2">GRADE 1</text>
+  <rect x="32" y="32" width="3" height="44" fill="#e11d2a"/>
+  <text x="48" y="52" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#f5f5f4" letter-spacing="-.6">FitVoice</text>
+  <text x="48" y="74" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#a8a29e">Voice-first AI fitness tracker</text>
   <text x="32" y="132" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a8a29e">Talk to log workouts and meals; LLMs turn</text><text x="32" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a8a29e">speech into structured data. Health Connect</text><text x="32" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#a8a29e">steps, all stored on-device.</text>
   <rect x="32" y="206" width="68" height="26" rx="4" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".1"/>
     <text x="66" y="223" text-anchor="middle" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#a8a29e">Android</text><rect x="107.80000000000001" y="206" width="90" height="26" rx="4" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".1"/>

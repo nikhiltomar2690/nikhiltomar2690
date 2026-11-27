@@ -187,7 +187,6 @@ def hero(d):
         x = 64 + i * 214
         mx += f"""<g transform="translate({x},430)">
       <rect x="0" y="-34" width="2" height="54" fill="{RED if i == 0 else '#ffffff'}" fill-opacity="{1 if i == 0 else .15}"/>
-      <text x="14" y="-12" font-family="{JP}" font-size="12" fill="{RED}">{k}</text>
       <text x="14" y="16" font-family="{SANS}" font-size="30" font-weight="600" fill="{TEXT}" letter-spacing="-.5">{v}</text>
       <text x="14" y="38" font-family="{SANS}" font-size="10.5" font-weight="500" fill="{DIM}" letter-spacing="1.8">{l}</text>
     </g>"""
@@ -206,16 +205,15 @@ def hero(d):
   {cleave(1050, 300, 160, 205, 3.2, 1.6)}
 
   <!-- title block -->
-  {seal(64, 56, 54, "領域")}
-  <text x="134" y="78" font-family="{SANS}" font-size="12" font-weight="600" fill="{TEXT}" letter-spacing="4">DOMAIN EXPANSION</text>
-  <text x="134" y="102" font-family="{JP}" font-size="15" fill="{MUTED}" letter-spacing="2">領域展開 · フルスタック</text>
+  <rect x="64" y="84" width="28" height="2" fill="{RED}"/>
+  <text x="104" y="90" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="3">FULL-STACK · AI <tspan font-family="{JP}" fill="{MUTED}" letter-spacing="1">· 領域展開</tspan></text>
 
   <text x="60" y="200" font-family="{SANS}" font-size="80" font-weight="800" fill="{TEXT}" letter-spacing="-3.5">Nikhil Tomar</text>
-  <text x="64" y="246" font-family="{SANS}" font-size="21" fill="{MUTED}">Special-grade full-stack engineer.</text>
+  <text x="64" y="246" font-family="{SANS}" font-size="21" fill="{MUTED}">Full-stack engineer.</text>
   <text x="64" y="276" font-family="{SANS}" font-size="21" fill="{MUTED}">I build <tspan fill="{TEXT}" font-weight="600">AI products that adapt</tspan> — and ship them.</text>
   <g font-family="{MONO}" font-size="12.5" fill="{DIM}">
-    <text x="64" y="324"><tspan fill="{RED}">術式</tspan>  TypeScript · Next.js · Node · Python · Kotlin · LLM agents</text>
-    <text x="64" y="348"><tspan fill="{RED}">状態</tspan>  building DevsUnite<tspan fill="{TEXT}"> ▍<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text>
+    <text x="64" y="324"><tspan fill="{RED}">stack</tspan>  TypeScript · Next.js · Node · Python · Kotlin · LLM agents</text>
+    <text x="64" y="348"><tspan fill="{RED}">now  </tspan>  building DevsUnite<tspan fill="{TEXT}"> ▍<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text>
   </g>
 
   <line x1="64" y1="384" x2="1136" y2="384" stroke="#fff" stroke-opacity=".08"/>
@@ -225,37 +223,37 @@ def hero(d):
 
 
 SECTIONS = [
-    ("techniques", "壱", "術式", "Cursed Techniques", "what I'm building"),
-    ("energy", "弐", "呪力", "Cursed Energy", "output, public + private"),
-    ("tools", "参", "呪具", "Cursed Tools", "the inventory I carry"),
-    ("vows", "肆", "縛り", "Binding Vows", "open source I've sworn to"),
+    ("techniques", "01", "術式", "What I'm building", "products in the works"),
+    ("energy", "02", "呪力", "By the numbers", "public + private contributions"),
+    ("tools", "03", "呪具", "Stack", "tools I reach for"),
+    ("vows", "04", "縛り", "Open source", "public work"),
 ]
 
 
 def section(key, num, kanji, title, sub):
     w, h = 1200, 96
     body = f"""
-  {seal(28, 22, 52, kanji[:2] if len(kanji) > 1 else kanji, rot=-3)}
-  <text x="100" y="52" font-family="{SANS}" font-size="28" font-weight="700" fill="{TEXT}" letter-spacing="-.8">{escape(title)}</text>
-  <text x="100" y="76" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1">{escape(sub)}</text>
+  <rect x="28" y="28" width="3" height="42" fill="{RED}"/>
+  <text x="48" y="52" font-family="{SANS}" font-size="28" font-weight="700" fill="{TEXT}" letter-spacing="-.8">{escape(title)}</text>
+  <text x="48" y="76" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="1">{escape(sub)}</text>
   <line x1="520" y1="48" x2="1080" y2="48" stroke="#fff" stroke-opacity=".08"/>
   <line x1="520" y1="48" x2="600" y2="48" stroke="{RED}" stroke-opacity=".7">
     <animate attributeName="x2" values="520;1080;520" dur="9s" repeatCount="indefinite"/></line>
-  <text x="1164" y="64" text-anchor="end" font-family="{JP}" font-size="40" font-weight="700" fill="#fff" fill-opacity=".14">{num}</text>"""
+  <text x="1164" y="64" text-anchor="end" font-family="{JP}" font-size="40" font-weight="700" fill="#fff" fill-opacity=".10">{kanji}</text>"""
     return frame(w, h, body, rx=14)
 
 
 PROJECTS = [
-    ("hiring", "選", "SPECIAL GRADE", "DevsUnite Hiring", "Technique: Talent Sourcing",
+    ("hiring", "選", "SPECIAL GRADE", "DevsUnite Hiring", "AI recruiting agents",
      ["Describe a role in one line — agents source", "candidates, check them against the brief,", "and run outreach, screening and interviews."],
      ["TypeScript", "Postgres", "LLM agents"]),
-    ("platform", "結", "SPECIAL GRADE", "DevsUnite", "Technique: Community Binding",
+    ("platform", "結", "SPECIAL GRADE", "DevsUnite", "Developer community platform",
      ["Jobs, mentorship and learning roadmaps", "for developers — plus the dashboards and", "APIs that run the whole ecosystem."],
      ["Next.js", "TypeScript", "Node.js"]),
-    ("fitvoice", "声", "GRADE 1", "FitVoice", "Technique: Voice Command",
+    ("fitvoice", "声", "GRADE 1", "FitVoice", "Voice-first AI fitness tracker",
      ["Talk to log workouts and meals; LLMs turn", "speech into structured data. Health Connect", "steps, all stored on-device."],
      ["Android", "TypeScript", "OpenRouter"]),
-    ("jobsniper", "狙", "GRADE 1", "JobSniper", "Technique: Precision Hunt",
+    ("jobsniper", "狙", "GRADE 1", "JobSniper", "Job-intelligence engine",
      ["Scrapes, dedupes and ranks openings across", "job boards so the right roles surface first.", "Dockerised and schedule-driven."],
      ["Python", "Docker", "Scraping"]),
 ]
@@ -276,14 +274,11 @@ def project(p):
     )
     gw = 14 + len(grade) * 7.2
     body = f"""
-  <ellipse cx="520" cy="60" rx="200" ry="150" fill="url(#bloodglow)" opacity=".7"/>
+  <ellipse cx="520" cy="60" rx="200" ry="150" fill="url(#bloodglow)" opacity=".35"/>
   <text x="566" y="236" text-anchor="end" font-family="{JP}" font-size="190" font-weight="700" fill="#fff" fill-opacity=".045">{kanji}</text>
-  {cleave(400, 26, 150, 32, 1.5 + len(title) * 0.1, 1.2)}
-  {seal(32, 30, 40, kanji, rot=-5)}
-  <text x="86" y="52" font-family="{SANS}" font-size="24" font-weight="700" fill="{TEXT}" letter-spacing="-.6">{escape(title)}</text>
-  <text x="86" y="74" font-family="{MONO}" font-size="12" fill="{RED}">{escape(tech)}</text>
-  <rect x="{558-gw:.0f}" y="32" width="{gw:.0f}" height="22" rx="3" stroke="{RED}" stroke-opacity=".7"/>
-  <text x="{558-gw/2:.0f}" y="47" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{RED}" letter-spacing="1.2">{grade}</text>
+  <rect x="32" y="32" width="3" height="44" fill="{RED}"/>
+  <text x="48" y="52" font-family="{SANS}" font-size="24" font-weight="700" fill="{TEXT}" letter-spacing="-.6">{escape(title)}</text>
+  <text x="48" y="74" font-family="{SANS}" font-size="14" fill="{MUTED}">{escape(tech)}</text>
   {desc}
   {tag_svg}"""
     return frame(w, h, body)
@@ -324,11 +319,11 @@ def stats(d):
     <text x="{lxp+200}" y="{lyp}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{DIM}">{pct:.1f}%</text>"""
     body = f"""
   <defs><clipPath id="lang"><rect x="{lx}" y="122" width="{lw}" height="10" rx="5"/></clipPath></defs>
-  <text x="64" y="64" font-family="{SANS}" font-size="12" font-weight="600" fill="{DIM}" letter-spacing="2.4">CURSED ENERGY OUTPUT <tspan font-family="{JP}" fill="{RED}" letter-spacing="0">呪力</tspan></text>
-  <text x="64" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">Contributions by year · <tspan fill="{TEXT}" font-weight="600">{d['active_days']}</tspan> active days · streak <tspan fill="{TEXT}" font-weight="600">{d['streak']}d</tspan></text>
+  <text x="64" y="64" font-family="{SANS}" font-size="12" font-weight="600" fill="{DIM}" letter-spacing="2.4">CONTRIBUTIONS BY YEAR</text>
+  <text x="64" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">Public + private · <tspan fill="{TEXT}" font-weight="600">{d['active_days']}</tspan> active days · streak <tspan fill="{TEXT}" font-weight="600">{d['streak']}d</tspan></text>
   {bars}
   <line x1="640" y1="48" x2="640" y2="320" stroke="#fff" stroke-opacity=".06"/>
-  <text x="{lx}" y="64" font-family="{SANS}" font-size="12" font-weight="600" fill="{DIM}" letter-spacing="2.4">INNATE TECHNIQUES <tspan font-family="{JP}" fill="{RED}" letter-spacing="0">生得術式</tspan></text>
+  <text x="{lx}" y="64" font-family="{SANS}" font-size="12" font-weight="600" fill="{DIM}" letter-spacing="2.4">LANGUAGES · ALL REPOS</text>
   <text x="{lx}" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">Languages by code size across {d['repos']} repositories</text>
   <g clip-path="url(#lang)">{seg}</g>
   {legend}"""
@@ -373,9 +368,9 @@ LINKS = [
 def button(key, label, hint):
     w, h = 220, 56
     body = f"""
-  {seal(14, 13, 30, label[0], rot=-4)}
-  <text x="56" y="25" font-family="{SANS}" font-size="15" font-weight="600" fill="{TEXT}">{escape(label)}</text>
-  <text x="56" y="42" font-family="{MONO}" font-size="10.5" fill="{DIM}">{escape(hint)}</text>
+  <rect x="0" y="0" width="3" height="56" fill="{RED}"/>
+  <text x="24" y="25" font-family="{SANS}" font-size="15" font-weight="600" fill="{TEXT}">{escape(label)}</text>
+  <text x="24" y="42" font-family="{MONO}" font-size="10.5" fill="{DIM}">{escape(hint)}</text>
   <text x="200" y="34" text-anchor="end" font-family="{SANS}" font-size="16" fill="{RED}">↗</text>"""
     return frame(w, h, body, rx=12)
 
@@ -405,7 +400,7 @@ def footer():
     body = f"""
   <ellipse cx="600" cy="180" rx="420" ry="120" fill="url(#bloodglow)"/>
   {domain_rings(600, 85, [60, 90], dur=40)}
-  <text x="600" y="72" text-anchor="middle" font-family="{JP}" font-size="26" font-weight="700" fill="{TEXT}" letter-spacing="10">天上天下唯我独尊</text>
+  <text x="600" y="72" text-anchor="middle" font-family="{JP}" font-size="16" font-weight="700" fill="{DIM}" letter-spacing="8">天上天下唯我独尊</text>
   <text x="600" y="108" text-anchor="middle" font-family="{SANS}" font-size="18" fill="{MUTED}" font-style="italic">Throughout heaven and earth, I alone ship to production.</text>
   <text x="600" y="140" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{DIM}" letter-spacing="1">updated {dt.date.today():%b %d, %Y} · drawn from live GitHub data</text>
   {cleave(160, 30, 120, 25, 0.5, 1.4)}
