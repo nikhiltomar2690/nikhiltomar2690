@@ -16,7 +16,7 @@
 <br/><br/>
 
 <p align="center">
-  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/contact2.svg" width="100%" alt="Let's build something worth shipping" /></a>
+  <a href="https://www.linkedin.com/in/nikhil-tomar-686a3921b/"><img src="./assets/contact3.svg" width="100%" alt="Let's build something worth shipping — connect on LinkedIn" /></a>
 </p>
 
 <br/>

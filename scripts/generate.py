@@ -447,23 +447,19 @@ def oss(i, name, desc, stack):
 def contact():
     w, h = 1200, 460
     iw = 353
-    lw = w - iw
-    ink, mid, dim = "#0d1117", "#3d3d3d", "#8a8a8a"
     body = f"""
-  <rect x="0" y="0" width="{lw}" height="{h}" fill="#ffffff"/>
-  <rect x="{lw}" y="0" width="{iw}" height="{h}" fill="#000000"/>
-  <image href="{embed('bottom.jpg')}" x="{lw}" y="0" width="{iw}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
-  <text x="64" y="112" font-family="{MONO}" font-size="13" fill="{dim}" letter-spacing="2.5">GET IN TOUCH</text>
-  <text x="60" y="184" font-family="{SANS}" font-size="56" font-weight="800" fill="{ink}" letter-spacing="-2.2">Let&apos;s build something</text>
-  <text x="60" y="246" font-family="{SANS}" font-size="56" font-weight="800" fill="{ink}" letter-spacing="-2.2">worth shipping.</text>
-  <text x="64" y="298" font-family="{SANS}" font-size="18" fill="{mid}">Open to collaborations, freelance builds and interesting problems.</text>
-  <line x1="64" y1="326.5" x2="{lw-64}" y2="326.5" stroke="#e2e2e2"/>
-  <g font-family="{MONO}" font-size="14" fill="{mid}">
-    <text x="64" y="362"><tspan fill="{ink}" font-weight="700">mail  </tspan>nikhiltomar2690@gmail.com</text>
-    <text x="64" y="388"><tspan fill="{ink}" font-weight="700">web   </tspan>linkedin.com/in/nikhil-tomar-686a3921b</text>
-  </g>
-  <text x="{lw-64}" y="420" text-anchor="end" font-family="{MONO}" font-size="11" fill="{dim}">updated {dt.date.today():%b %d, %Y}</text>"""
-    return plain(w, h, body)
+  {image_panel("bottom.jpg", w - iw, 0, iw, h, "left")}
+  <text x="64" y="112" font-family="{TYPE}" font-size="18" fill="{PINK2}">GET IN TOUCH</text>
+  <text x="60" y="182" font-family="{SANS}" font-size="52" font-weight="800" fill="{TEXT}" letter-spacing="-2">Let&apos;s build something</text>
+  <text x="60" y="240" font-family="{SANS}" font-size="52" font-weight="800" fill="url(#pink)" letter-spacing="-2">worth shipping.</text>
+  <text x="64" y="290" font-family="{SANS}" font-size="18" fill="{MUTED}">Open to collaborations, freelance builds and interesting problems.</text>
+  <rect x="64" y="318" width="40" height="40" rx="9" fill="#ffffff"/>
+  <image href="{logo_uri('linkedin')}" x="70" y="324" width="28" height="28" preserveAspectRatio="xMidYMid meet"/>
+  <text x="120" y="335" font-family="{SANS}" font-size="17" font-weight="700" fill="{TEXT}">Connect on LinkedIn <tspan fill="{DIM}" font-weight="400">↗</tspan></text>
+  <text x="120" y="354" font-family="{TYPE}" font-size="13" fill="{DIM}">linkedin.com/in/nikhil-tomar-686a3921b</text>
+  <text x="64" y="396" font-family="{TYPE}" font-size="14" fill="{DIM}"><tspan fill="{PINK}">mail  </tspan>nikhiltomar2690@gmail.com</text>
+  <text x="64" y="428" font-family="{MONO}" font-size="11" fill="{DIM}" fill-opacity=".8">updated {dt.date.today():%b %d, %Y} · drawn from live GitHub data</text>"""
+    return frame(w, h, body, glow=False)
 
 
 def main():
@@ -474,7 +470,7 @@ def main():
     (OUT / "intro2.svg").write_text(hero(d))
     (OUT / "work3.svg").write_text(projects())
     (OUT / "build2.svg").write_text(tools())
-    (OUT / "contact2.svg").write_text(contact())
+    (OUT / "contact3.svg").write_text(contact())
     for s in SECTIONS:
         (OUT / f"h4-{s[0]}.svg").write_text(section(*s))
     for k, label in LINKS:
