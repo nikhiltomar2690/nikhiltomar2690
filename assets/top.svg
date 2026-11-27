@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs><radialGradient id="g" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a2230"/><stop offset="1" stop-color="#0d1117"/></radialGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<g fill="none" stroke="#efadc9" stroke-linecap="round">
+  <circle cx="300" cy="280" r="190" stroke-opacity=".18" stroke-dasharray="2 10"><animateTransform attributeName="transform" type="rotate" from="0 300 280" to="360 300 280" dur="60s" repeatCount="indefinite"/></circle>
+  <circle cx="300" cy="280" r="150" stroke-opacity=".25" stroke-dasharray="6 14"><animateTransform attributeName="transform" type="rotate" from="360 300 280" to="0 300 280" dur="45s" repeatCount="indefinite"/></circle>
+  <path d="M300 280 C 340 220, 430 220, 430 280 C 430 340, 340 340, 300 280 C 260 220, 170 220, 170 280 C 170 340, 260 340, 300 280 Z" stroke-width="10" stroke="#ffd3d9"/>
+</g>
+<g fill="#ffd3d9">
+  <circle cx="120" cy="110" r="2"/><circle cx="480" cy="140" r="1.6"/><circle cx="510" cy="420" r="2.2"/><circle cx="90" cy="430" r="1.4"/><circle cx="260" cy="70" r="1.2"/>
+</g>
+<text x="300" y="520" text-anchor="middle" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" font-size="30" fill="#efadc9" letter-spacing="14">無量空処</text>
+<text x="300" y="556" text-anchor="middle" font-family="'Courier New',monospace" font-size="15" fill="#efadc9" fill-opacity=".6" letter-spacing="4">swap in your gojo image</text>
+</svg>
