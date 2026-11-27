@@ -237,8 +237,8 @@ PROJECTS = [
      ["discover", "learn", "mentor", "get hired"],
      ["nextjs", "typescript", "nodejs", "mongodb"]),
     ("FitVoice", "Beta", False,
-     ["Voice-first fitness tracker. Talk, and LLMs", "turn speech into structured workout logs."],
-     ["speak", "transcribe", "structure", "log"],
+     ["Fully voice-driven fitness app: tracks steps,", "gym and diet, with an AI personal trainer."],
+     ["speak", "steps", "gym", "diet", "AI trainer"],
      ["android", "typescript", "llm"]),
     ("JobSniper", "Active", False,
      ["Job-intelligence engine that scrapes,", "dedupes and ranks roles across boards."],
@@ -443,7 +443,7 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "work.svg").write_text(projects())
+    (OUT / "work2.svg").write_text(projects())
     (OUT / "build.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
