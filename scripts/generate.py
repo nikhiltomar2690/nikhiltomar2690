@@ -23,16 +23,16 @@ SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, 
 MONO = "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace"
 BG = "#0d1117"
 TYPE = "'Courier New', Courier, monospace"
-CHIP = "#f9e0ea"
-CHIP_TEXT = "#5a3446"
+CHIP = "#d4d4d4"
+CHIP_TEXT = "#111111"
 TEXT = "#ffffff"
-MUTED = "#c9d1d9"
-DIM = "#8b949e"
-PINK = "#ffd3d9"
-PINK2 = "#efadc9"
-PINK3 = "#f9e0ea"
-DEEP = "#3a2230"
-RAMP = ["#efadc9", "#ffd3d9", "#f9e0ea", "#d9a3bb", "#b98aa0", "#8b6b7b"]
+MUTED = "#c4c4c4"
+DIM = "#8a8a8a"
+PINK = "#ffffff"
+PINK2 = "#d4d4d4"
+PINK3 = "#e5e5e5"
+DEEP = "#262626"
+RAMP = ["#ffffff", "#d4d4d4", "#a3a3a3", "#737373", "#525252", "#3a3a3a"]
 
 
 # ---------------------------------------------------------------- data
@@ -337,9 +337,9 @@ LINKS = [
 
 
 ICONS = {
-    "linkedin": '<rect x="14" y="14" width="22" height="22" rx="4" fill="#0A66C2"/><path fill="#fff" d="M18.5 22h2.8v9h-2.8zM19.9 17.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM23 22h2.7v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.5 2 3.5 4.5V31h-2.8v-4.3c0-1 0-2.4-1.4-2.4s-1.7 1.1-1.7 2.3V31H23z"/>',
-    "email": '<rect x="13" y="16" width="24" height="18" rx="2" fill="#EA4335"/><path d="M14 18 L25 26 L36 18" stroke="#fff" stroke-width="2" fill="none"/>',
-    "resume": '<path d="M17 13h11l6 6v18H17z" fill="#4285F4"/><path d="M28 13v6h6" fill="#a8c7fa"/><path d="M20 24h11M20 28h11M20 32h7" stroke="#fff" stroke-width="1.6"/>',
+    "linkedin": '<rect x="14" y="14" width="22" height="22" rx="4" fill="#111111"/><path fill="#fff" d="M18.5 22h2.8v9h-2.8zM19.9 17.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM23 22h2.7v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.5 2 3.5 4.5V31h-2.8v-4.3c0-1 0-2.4-1.4-2.4s-1.7 1.1-1.7 2.3V31H23z"/>',
+    "email": '<rect x="13" y="16" width="24" height="18" rx="2" fill="#111111"/><path d="M14 18 L25 26 L36 18" stroke="#fff" stroke-width="2" fill="none"/>',
+    "resume": '<path d="M17 13h11l6 6v18H17z" fill="#111111"/><path d="M28 13v6h6" fill="#6b6b6b"/><path d="M20 24h11M20 28h11M20 32h7" stroke="#fff" stroke-width="1.6"/>',
 }
 
 

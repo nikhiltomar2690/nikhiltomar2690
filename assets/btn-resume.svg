@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="250" height="50" viewBox="0 0 250 50" fill="none">
 <defs>
-  <radialGradient id="glow"><stop offset="0" stop-color="#efadc9" stop-opacity=".10"/><stop offset="1" stop-color="#efadc9" stop-opacity="0"/></radialGradient>
-  <linearGradient id="pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd3d9"/><stop offset="1" stop-color="#efadc9"/></linearGradient>
-  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd3d9" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#efadc9" stop-opacity=".3"/></linearGradient>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffd3d9" fill-opacity=".05"/></pattern>
+  <radialGradient id="glow"><stop offset="0" stop-color="#d4d4d4" stop-opacity=".10"/><stop offset="1" stop-color="#d4d4d4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4d4d4"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#d4d4d4" stop-opacity=".3"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity=".05"/></pattern>
   <clipPath id="clip"><rect width="250" height="50" rx="4"/></clipPath>
 </defs>
 <g clip-path="url(#clip)">
   <rect width="250" height="50" fill="#0d1117"/>
   <rect width="250" height="50" fill="none"/>
 
-  <rect width="50" height="50" fill="#f9e0ea"/>
-  <path d="M17 13h11l6 6v18H17z" fill="#4285F4"/><path d="M28 13v6h6" fill="#a8c7fa"/><path d="M20 24h11M20 28h11M20 32h7" stroke="#fff" stroke-width="1.6"/>
+  <rect width="50" height="50" fill="#d4d4d4"/>
+  <path d="M17 13h11l6 6v18H17z" fill="#111111"/><path d="M28 13v6h6" fill="#6b6b6b"/><path d="M20 24h11M20 28h11M20 32h7" stroke="#fff" stroke-width="1.6"/>
   <rect x="50" width="200" height="50" fill="#ffffff"/>
   <text x="150" y="31" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#24292f" letter-spacing="2">RÉSUMÉ</text>
 </g>
