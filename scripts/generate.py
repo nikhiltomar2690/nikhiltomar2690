@@ -370,30 +370,43 @@ def llm_icon(x, y, size=48):
 
 def tools():
     w, h = 1200, 360
-    col = 240
+    col, ph = 240, 280
     body = ""
+    n = len(FLOW)
     for i, (title, logos, lines) in enumerate(FLOW):
-        x = i * col
-        body += f'<text x="{x}" y="22" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">{i+1:02d} — {escape(title.upper())}</text>'
+        x0 = i * col
+        inv = i % 2 == 0
+        fg = "#0d1117" if inv else TEXT
+        mid = "#3d3d3d" if inv else MUTED
+        dim = "#6b6b6b" if inv else DIM
+        rail = "#d6d6d6" if inv else LINE
+        node_fill = "#ffffff" if inv else BG
+        tile_fill, tile_stroke = ("#f2f2f2", "#e2e2e2") if inv else ("#ffffff", "none")
+        if inv:
+            body += f'<rect x="{x0}" y="0" width="{col}" height="{ph}" fill="#ffffff"/>'
+        else:
+            body += f'<rect x="{x0+.5}" y=".5" width="{col-1}" height="{ph-1}" fill="none" stroke="{LINE}"/>'
+        x = x0 + 22
+        inner = col - 44
+        body += f'<text x="{x}" y="38" font-family="{MONO}" font-size="12" fill="{dim}" letter-spacing="2">{i+1:02d} — {escape(title.upper())}</text>'
         for j, key in enumerate(logos):
-            tx, ty = x + j * 56, 44
-            body += f'<rect x="{tx}" y="{ty}" width="48" height="48" rx="11" fill="#ffffff"/>'
+            tx, ty = x + j * 54, 58
+            body += f'<rect x="{tx}" y="{ty}" width="46" height="46" rx="11" fill="{tile_fill}" stroke="{tile_stroke}"/>'
             if key == "llm":
-                body += llm_icon(tx, ty)
+                body += llm_icon(tx, ty, 46)
             else:
-                body += f'<image href="{logo_uri(key)}" x="{tx+9}" y="{ty+9}" width="30" height="30" preserveAspectRatio="xMidYMid meet"/>'
-        body += f'<circle cx="{x+4}" cy="128" r="4" fill="{TEXT}"/>'
-        body += f'<text x="{x}" y="172" font-family="{SANS}" font-size="24" font-weight="700" fill="{TEXT}" letter-spacing="-.5">{escape(title)}</text>'
+                body += f'<image href="{logo_uri(key)}" x="{tx+9}" y="{ty+9}" width="28" height="28" preserveAspectRatio="xMidYMid meet"/>'
+        ry = 140
+        body += f'<line x1="{x}" y1="{ry}" x2="{x+inner}" y2="{ry}" stroke="{rail}" stroke-width="1.5"/>'
+        body += (f'<line x1="{x}" y1="{ry}" x2="{x+inner}" y2="{ry}" stroke="{fg}" stroke-width="1.5" stroke-dasharray="60 {inner+60}" stroke-dashoffset="60">'
+                 f'<animate attributeName="stroke-dashoffset" values="60;60;-{inner};-{inner}" keyTimes="0;{i/n:.2f};{(i+1)/n:.2f};1" dur="5s" repeatCount="indefinite"/></line>')
+        body += f'<circle cx="{x+4}" cy="{ry}" r="4" fill="{node_fill}" stroke="{fg}" stroke-width="1.5"/>'
+        body += f'<text x="{x+inner}" y="{ry+5}" text-anchor="end" font-family="{SANS}" font-size="15" fill="{dim}">→</text>'
+        body += f'<text x="{x-1}" y="190" font-family="{SANS}" font-size="26" font-weight="700" fill="{fg}" letter-spacing="-.6">{escape(title)}</text>'
         for k, line in enumerate(lines):
-            body += f'<text x="{x}" y="{200 + k*22}" font-family="{SANS}" font-size="15" fill="{MUTED}">{escape(line)}</text>'
-    # flow rail with a travelling pulse
-    body += f'<line x1="4" y1="128" x2="1200" y2="128" stroke="{LINE}" stroke-width="1.5"/>'
-    body += f'<line x1="4" y1="128" x2="1200" y2="128" stroke="{TEXT}" stroke-width="1.5" stroke-dasharray="120 1100" opacity=".9"><animate attributeName="stroke-dashoffset" from="120" to="-1100" dur="5s" repeatCount="indefinite"/></line>'
-    for i in range(1, len(FLOW)):
-        body += f'<text x="{i*col - 22}" y="133" font-family="{SANS}" font-size="16" fill="{DIM}">→</text>'
-    body += f'<line x1="0" y1="268.5" x2="1200" y2="268.5" stroke="{LINE}"/>'
-    body += f'<text x="0" y="308" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">ALSO</text>'
-    body += f'<text x="72" y="308" font-family="{SANS}" font-size="16" fill="{MUTED}">{escape(ALSO)}</text>'
+            body += f'<text x="{x}" y="{220 + k*22}" font-family="{SANS}" font-size="14.5" fill="{mid}">{escape(line)}</text>'
+    body += f'<text x="0" y="330" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">ALSO</text>'
+    body += f'<text x="72" y="330" font-family="{SANS}" font-size="16" fill="{MUTED}">{escape(ALSO)}</text>'
     return plain(w, h, body)
 
 
@@ -455,7 +468,7 @@ def main():
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
     (OUT / "work3.svg").write_text(projects())
-    (OUT / "build.svg").write_text(tools())
+    (OUT / "build2.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
         (OUT / f"h4-{s[0]}.svg").write_text(section(*s))

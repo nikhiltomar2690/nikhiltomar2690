@@ -22,4 +22,4 @@
 <br/>
 
 <img src="./assets/h4-stack.svg" width="100%" alt="How I build" />
-<img src="./assets/build.svg" width="100%" alt="Interface, API, agents, data, ship — production stack" />
+<img src="./assets/build2.svg" width="100%" alt="Interface, API, agents, data, ship — production stack" />
