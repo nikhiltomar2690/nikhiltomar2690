@@ -29,7 +29,7 @@
 <br/>
 
 <img src="./assets/h-stack.svg" width="100%" alt="Stack" />
-<img src="./assets/stack.svg" width="100%" alt="Languages, frontend, backend, AI and infra" />
+<img src="./assets/skills.svg" width="100%" alt="Languages, frontend, backend, AI and infra" />
 
 <br/><br/>
 

@@ -2,7 +2,7 @@
 <rect width="1200" height="330" fill="#0d1117"/>
 
   <text x="0" y="26" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8a8a8a" letter-spacing="2">CONTRIBUTIONS / YEAR</text>
-  <text x="-3" y="104" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff" letter-spacing="-3">1,940</text>
+  <text x="-3" y="104" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff" letter-spacing="-3">1,941</text>
   <text x="0" y="136" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8a8a8a">since 2021 · 167 active days · 24-day streak</text>
   
   <rect x="0" y="298.0" width="44" height="2.0" fill="#3a3a3a"/>
@@ -21,7 +21,7 @@
   <text x="264" y="280.4" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8a8a8a">115</text>
   <text x="264" y="322" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8a8a8a">2025</text>
   <rect x="330" y="180.0" width="44" height="120.0" fill="#ffffff"/>
-  <text x="330" y="170.0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#ffffff">1,440</text>
+  <text x="330" y="170.0" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#ffffff">1,441</text>
   <text x="330" y="322" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8a8a8a">2026</text>
   <line x1="620.5" y1="0" x2="620.5" y2="330" stroke="#262626"/>
   <text x="660" y="26" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8a8a8a" letter-spacing="2">LANGUAGES / ALL 69 REPOS</text>

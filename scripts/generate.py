@@ -295,22 +295,30 @@ def stats(d):
 
 
 TOOLS = [
-    ("Languages", ["TypeScript", "JavaScript", "Python", "Kotlin", "Java"]),
-    ("Frontend", ["Next.js", "React", "Redux", "Tailwind CSS", "Vite"]),
-    ("Backend", ["Node.js", "Express", "PostgreSQL", "MongoDB", "Redis"]),
-    ("AI & Infra", ["LLM agents", "OpenRouter", "Docker", "AWS · GCP", "Vercel"]),
+    ("Languages", [("TypeScript", "typescript"), ("JavaScript", "javascript"), ("Python", "python"), ("Kotlin", "kotlin"), ("Java", "java")]),
+    ("Frontend", [("Next.js", "nextjs"), ("React", "react"), ("Redux", "redux"), ("Tailwind CSS", "tailwindcss"), ("Vite", "vitejs")]),
+    ("Backend", [("Node.js", "nodejs"), ("Express", "express"), ("PostgreSQL", "postgresql"), ("MongoDB", "mongodb"), ("Redis", "redis")]),
+    ("Cloud & DevOps", [("Docker", "docker"), ("AWS", "amazonwebservices"), ("Google Cloud", "googlecloud"), ("Vercel", "vercel"), ("GitHub Actions", "githubactions")]),
 ]
+LOGOS = ROOT / "logos"
+
+
+def logo_uri(name):
+    return "data:image/svg+xml;base64," + base64.b64encode((LOGOS / f"{name}.svg").read_bytes()).decode()
 
 
 def tools():
-    w, h = 1200, 250
+    w, h = 1200, 440
     cols = ""
     for c, (head, items) in enumerate(TOOLS):
         x = c * 310
         cols += f'<text x="{x}" y="22" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">{escape(head.upper())}</text>'
-        cols += f'<line x1="{x}" y1="38.5" x2="{x+270}" y2="38.5" stroke="{LINE}"/>'
-        for i, t in enumerate(items):
-            cols += f'<text x="{x}" y="{78 + i*38}" font-family="{SANS}" font-size="19" fill="{TEXT}">{escape(t)}</text>'
+        cols += f'<line x1="{x}" y1="38.5" x2="{x+280}" y2="38.5" stroke="{LINE}"/>'
+        for i, (label, key) in enumerate(items):
+            y = 62 + i * 74
+            cols += f"""<rect x="{x}" y="{y}" width="54" height="54" rx="13" fill="#ffffff"/>
+  <image href="{logo_uri(key)}" x="{x+11}" y="{y+11}" width="32" height="32" preserveAspectRatio="xMidYMid meet"/>
+  <text x="{x+72}" y="{y+34}" font-family="{SANS}" font-size="19" font-weight="500" fill="{TEXT}">{escape(label)}</text>"""
     return plain(w, h, cols)
 
 
@@ -373,7 +381,7 @@ def main():
     (OUT / "hero.svg").write_text(hero(d))
     (OUT / "projects.svg").write_text(projects())
     (OUT / "numbers.svg").write_text(stats(d))
-    (OUT / "stack.svg").write_text(tools())
+    (OUT / "skills.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
         (OUT / f"h-{s[0]}.svg").write_text(section(*s))
