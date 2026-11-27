@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Nikhil Tomar — full-stack engineer building AI products" />
+  <img src="./assets/intro.svg" width="100%" alt="Nikhil Tomar — full-stack AI engineer" />
 </p>
 
 <p>

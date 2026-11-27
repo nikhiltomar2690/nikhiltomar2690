@@ -181,7 +181,7 @@ def hero(d):
   {badge(450 + 30 + 24 + 18 * 11 * 0.78 + 10, 60, "open to collab", h=30, fs=11)[0]}
 
   <text x="446" y="170" font-family="{SANS}" font-size="70" font-weight="800" fill="url(#pink)" letter-spacing="-3">Nikhil Tomar</text>
-  <text x="450" y="210" font-family="{TYPE}" font-size="17" fill="{PINK2}" letter-spacing="1">Full-stack engineer · AI products</text>
+  <text x="450" y="210" font-family="{TYPE}" font-size="17" fill="{PINK2}" letter-spacing="1">Full-stack AI engineer</text>
 
   <text x="450" y="258" font-family="{SANS}" font-size="20" fill="{MUTED}">I design, build and ship AI products end to end —</text>
   <text x="450" y="286" font-family="{SANS}" font-size="20" fill="{MUTED}">from <tspan fill="{TEXT}" font-weight="600">LLM agents</tspan> to the apps people use every day.</text>
@@ -377,7 +377,7 @@ def main():
     for old in OUT.glob("*"):
         old.unlink()
     d = fetch()
-    (OUT / "hero.svg").write_text(hero(d))
+    (OUT / "intro.svg").write_text(hero(d))
     (OUT / "projects.svg").write_text(projects())
     (OUT / "numbers.svg").write_text(stats(d))
     (OUT / "skills.svg").write_text(tools())
