@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" fill="none">
 <defs>
   <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/>
+    <stop offset="0" stop-color="#f4f4f5"/><stop offset="1" stop-color="#71717a"/>
   </linearGradient>
-  <radialGradient id="glowV"><stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
-  <radialGradient id="glowC"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowV"><stop offset="0" stop-color="#f4f4f5" stop-opacity=".55"/><stop offset="1" stop-color="#f4f4f5" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowC"><stop offset="0" stop-color="#71717a" stop-opacity=".35"/><stop offset="1" stop-color="#71717a" stop-opacity="0"/></radialGradient>
   <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" fill-opacity=".09"/></pattern>
   <radialGradient id="fade" cx=".7" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <mask id="dotmask"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
@@ -45,14 +45,14 @@
     <circle cx="782" cy="80" r="5" fill="#3f3f46"/><circle cx="800" cy="80" r="5" fill="#3f3f46"/><circle cx="818" cy="80" r="5" fill="#3f3f46"/>
     <text x="1114" y="84" text-anchor="end" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#71717a">~/nikhil</text>
     <line x1="760" y1="98" x2="1136" y2="98" stroke="#ffffff" stroke-opacity=".06"/>
-    <text x="790" y="128" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#a78bfa" opacity="0"><tspan fill="#71717a">$</tspan> whoami
+    <text x="790" y="128" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#f4f4f5" opacity="0"><tspan fill="#71717a">$</tspan> whoami
       <animate attributeName="opacity" from="0" to="1" begin="0.4s" dur=".35s" fill="freeze"/></text><text x="790" y="156" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#a1a1aa" opacity="0">  nikhil · full-stack + AI engineer
-      <animate attributeName="opacity" from="0" to="1" begin="0.8500000000000001s" dur=".35s" fill="freeze"/></text><text x="790" y="184" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#a78bfa" opacity="0"><tspan fill="#71717a">$</tspan> cat ./now.md
-      <animate attributeName="opacity" from="0" to="1" begin="1.3s" dur=".35s" fill="freeze"/></text><text x="790" y="212" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#fafafa" opacity="0"><tspan fill="#22d3ee">→</tspan> AI hiring agents @ DevsUnite
-      <animate attributeName="opacity" from="0" to="1" begin="1.75s" dur=".35s" fill="freeze"/></text><text x="790" y="240" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#fafafa" opacity="0"><tspan fill="#22d3ee">→</tspan> voice-first fitness app
-      <animate attributeName="opacity" from="0" to="1" begin="2.2s" dur=".35s" fill="freeze"/></text><text x="790" y="268" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#fafafa" opacity="0"><tspan fill="#22d3ee">→</tspan> content automation pipelines
+      <animate attributeName="opacity" from="0" to="1" begin="0.8500000000000001s" dur=".35s" fill="freeze"/></text><text x="790" y="184" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#f4f4f5" opacity="0"><tspan fill="#71717a">$</tspan> cat ./now.md
+      <animate attributeName="opacity" from="0" to="1" begin="1.3s" dur=".35s" fill="freeze"/></text><text x="790" y="212" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#fafafa" opacity="0"><tspan fill="#71717a">→</tspan> AI hiring agents @ DevsUnite
+      <animate attributeName="opacity" from="0" to="1" begin="1.75s" dur=".35s" fill="freeze"/></text><text x="790" y="240" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#fafafa" opacity="0"><tspan fill="#71717a">→</tspan> voice-first fitness app
+      <animate attributeName="opacity" from="0" to="1" begin="2.2s" dur=".35s" fill="freeze"/></text><text x="790" y="268" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#fafafa" opacity="0"><tspan fill="#71717a">→</tspan> content automation pipelines
       <animate attributeName="opacity" from="0" to="1" begin="2.65s" dur=".35s" fill="freeze"/></text>
-    <rect x="790" y="283" width="8" height="16" fill="#a78bfa">
+    <rect x="790" y="283" width="8" height="16" fill="#f4f4f5">
       <animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="indefinite"/>
     </rect>
   </g>

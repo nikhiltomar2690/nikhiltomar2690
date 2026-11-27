@@ -12,7 +12,7 @@ import pathlib
 import urllib.request
 from html import escape
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "assets"
+OUT = pathlib.Path(os.environ.get("OUT_DIR") or pathlib.Path(__file__).resolve().parent.parent / "assets")
 TOKEN = os.environ["GH_TOKEN"]
 
 SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -23,7 +23,16 @@ LINE = "#1f1f24"
 TEXT = "#fafafa"
 MUTED = "#a1a1aa"
 DIM = "#71717a"
-A1, A2 = "#a78bfa", "#22d3ee"  # violet -> cyan accent
+PALETTES = {
+    "emerald": ("#34d399", "#22d3ee"),
+    "amber": ("#fbbf24", "#f97316"),
+    "ice": ("#60a5fa", "#a5f3fc"),
+    "silver": ("#f4f4f5", "#71717a"),
+    "violet": ("#a78bfa", "#22d3ee"),
+}
+PALETTE = os.environ.get("PALETTE", "silver")
+A1, A2 = PALETTES[PALETTE]
+MONO_RAMP = ["#f4f4f5", "#d4d4d8", "#a1a1aa", "#71717a", "#52525b", "#3f3f46"]
 
 
 def gql(query):
@@ -81,7 +90,10 @@ def fetch():
         "prs": v["pullRequests"]["totalCount"],
         "active_days": sum(1 for d in days if d),
         "streak": streak,
-        "langs": [(k, s * 100 / total, colors[k]) for k, s in langs.most_common(6)],
+        "langs": [
+            (k, s * 100 / total, MONO_RAMP[i] if PALETTE == "silver" else colors[k])
+            for i, (k, s) in enumerate(langs.most_common(6))
+        ],
     }
 
 
