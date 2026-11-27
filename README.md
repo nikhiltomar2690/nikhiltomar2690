@@ -1,33 +1,22 @@
 <p align="center">
-  <img src="./assets/hero.svg?v=mono1" width="100%" alt="Nikhil Tomar — full-stack engineer building AI products" />
+  <img src="./assets/hero.svg" width="100%" alt="Nikhil Tomar — full-stack engineer building AI products" />
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/nikhil-tomar-686a3921b/"><img src="./assets/btn-linkedin.svg?v=mono1" height="44" alt="LinkedIn" /></a>
-  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/btn-email.svg?v=mono1" height="44" alt="Email" /></a>
-  <a href="https://drive.google.com/file/d/1mPP1yA3GvkBkyd4ah561GwwzBR-YDD7a/view?usp=sharing"><img src="./assets/btn-resume.svg?v=mono1" height="44" alt="Résumé" /></a>
-</p>
-
-<br/>
-
-<img src="./assets/section-building.svg?v=mono1" width="100%" alt="What I'm building" />
-
-<p align="center">
-  <img src="./assets/project-hiring.svg?v=mono1" width="49%" alt="DevsUnite Hiring — AI recruiting agents" />
-  <img src="./assets/project-platform.svg?v=mono1" width="49%" alt="DevsUnite — developer community platform" />
-</p>
-<p align="center">
-  <img src="./assets/project-fitvoice.svg?v=mono1" width="49%" alt="FitVoice — voice-first AI fitness tracker" />
-  <img src="./assets/project-jobsniper.svg?v=mono1" width="49%" alt="JobSniper — job-intelligence engine" />
+<p>
+  <a href="https://www.linkedin.com/in/nikhil-tomar-686a3921b/"><img src="./assets/link-linkedin.svg" height="34" alt="LinkedIn" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/link-email.svg" height="34" alt="Email" /></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://drive.google.com/file/d/1mPP1yA3GvkBkyd4ah561GwwzBR-YDD7a/view?usp=sharing"><img src="./assets/link-resume.svg" height="34" alt="Résumé" /></a>
 </p>
 
 <br/>
 
-<img src="./assets/section-numbers.svg?v=mono1" width="100%" alt="By the numbers" />
+<img src="./assets/h-work.svg" width="100%" alt="Selected work" />
+<img src="./assets/projects.svg" width="100%" alt="DevsUnite Hiring, DevsUnite, FitVoice, JobSniper" />
 
-<p align="center">
-  <img src="./assets/stats.svg?v=mono1" width="100%" alt="Contributions by year and languages across all repositories" />
-</p>
+<br/><br/>
+
+<img src="./assets/h-numbers.svg" width="100%" alt="By the numbers" />
+<img src="./assets/numbers.svg" width="100%" alt="Contributions per year and languages across all repositories" />
 
 <p align="center">
   <picture>
@@ -39,27 +28,19 @@
 
 <br/>
 
-<img src="./assets/section-stack.svg?v=mono1" width="100%" alt="Stack" />
+<img src="./assets/h-stack.svg" width="100%" alt="Stack" />
+<img src="./assets/stack.svg" width="100%" alt="Languages, frontend, backend, AI and infra" />
+
+<br/><br/>
+
+<img src="./assets/h-oss.svg" width="100%" alt="Open source" />
+<a href="https://github.com/nikhiltomar2690/leetcode-api-docker"><img src="./assets/repo-leetcode.svg" width="100%" alt="leetcode-api-docker" /></a>
+<a href="https://github.com/nikhiltomar2690/passwordless-auth"><img src="./assets/repo-passwordless.svg" width="100%" alt="passwordless-auth" /></a>
+<a href="https://github.com/nikhiltomar2690/devsunite_mentorship_api"><img src="./assets/repo-mentorship.svg" width="100%" alt="devsunite_mentorship_api" /></a>
+<a href="https://cryptoniks.netlify.app/"><img src="./assets/repo-cryptoniks.svg" width="100%" alt="CryptoNiks" /></a>
+
+<br/><br/>
 
 <p align="center">
-  <img src="./assets/tools.svg?v=mono1" width="100%" alt="Languages, frontend, backend, AI and infra tools" />
-</p>
-
-<br/>
-
-<img src="./assets/section-oss.svg?v=mono1" width="100%" alt="Open source" />
-
-<p align="center">
-  <a href="https://github.com/nikhiltomar2690/leetcode-api-docker"><img src="./assets/oss-leetcode.svg?v=mono1" width="49%" alt="leetcode-api-docker" /></a>
-  <a href="https://github.com/nikhiltomar2690/passwordless-auth"><img src="./assets/oss-passwordless.svg?v=mono1" width="49%" alt="passwordless-auth" /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/nikhiltomar2690/devsunite_mentorship_api"><img src="./assets/oss-mentorship.svg?v=mono1" width="49%" alt="devsunite_mentorship_api" /></a>
-  <a href="https://cryptoniks.netlify.app/"><img src="./assets/oss-cryptoniks.svg?v=mono1" width="49%" alt="CryptoNiks" /></a>
-</p>
-
-<br/>
-
-<p align="center">
-  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/contact.svg?v=mono1" width="100%" alt="Let's build something worth shipping" /></a>
+  <a href="mailto:nikhiltomar2690@gmail.com"><img src="./assets/contact.svg" width="100%" alt="Let's build something worth shipping" /></a>
 </p>

@@ -22,7 +22,7 @@ TOKEN = os.environ["GH_TOKEN"]
 SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace"
 BG = "#0d1117"
-TYPE = "'Courier New', Courier, monospace"
+TYPE = MONO
 CHIP = "#d4d4d4"
 CHIP_TEXT = "#111111"
 TEXT = "#ffffff"
@@ -176,13 +176,12 @@ def hero(d):
   <text x="{x}" y="{y+22}" font-family="{TYPE}" font-size="13" fill="{PINK2}">{escape(l)}</text>"""
     body = f"""
   {image_panel("top.jpg", 0, 0, iw, h, "right")}
-  {sparkle(1110, 70, 7, 0)}{sparkle(1150, 118, 4, 1.1)}{sparkle(1060, 140, 3, 2)}
 
   {badge(450, 60, "Building DevsUnite", icon=f'<circle cx="465" cy="75" r="4.5" fill="{PINK2}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>', h=30, fs=11)[0]}
   {badge(450 + 30 + 24 + 18 * 11 * 0.78 + 10, 60, "open to collab", h=30, fs=11)[0]}
 
   <text x="446" y="170" font-family="{SANS}" font-size="70" font-weight="800" fill="url(#pink)" letter-spacing="-3">Nikhil Tomar</text>
-  <text x="450" y="210" font-family="{TYPE}" font-size="17" fill="{PINK2}" letter-spacing="1">full-stack engineer · AI products &lt;3</text>
+  <text x="450" y="210" font-family="{TYPE}" font-size="17" fill="{PINK2}" letter-spacing="1">Full-stack engineer · AI products</text>
 
   <text x="450" y="258" font-family="{SANS}" font-size="20" fill="{MUTED}">I design, build and ship AI products end to end —</text>
   <text x="450" y="286" font-family="{SANS}" font-size="20" fill="{MUTED}">from <tspan fill="{TEXT}" font-weight="600">LLM agents</tspan> to the apps people use every day.</text>
@@ -198,177 +197,155 @@ def hero(d):
     return frame(w, h, body)
 
 
+# ---------------------------------------------------------------- editorial blocks
+
+LINE = "#262626"
+
+
+def plain(w, h, body):
+    """Full-bleed block on the page colour: no border, no glow, no radius."""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">
+<rect width="{w}" height="{h}" fill="{BG}"/>
+{body}
+</svg>
+"""
+
+
 SECTIONS = [
-    ("building", "01", "What I'm building", "products in the works"),
-    ("numbers", "02", "By the numbers", "public + private contributions"),
-    ("stack", "03", "Stack", "tools I reach for"),
-    ("oss", "04", "Open source", "public work"),
+    ("work", "01", "Selected work", "2024 — now"),
+    ("numbers", "02", "By the numbers", "public + private"),
+    ("stack", "03", "Stack", "daily drivers"),
+    ("oss", "04", "Open source", "on GitHub"),
 ]
 
 
-def section(key, num, title, sub):
-    w, h = 1200, 92
+def section(key, num, title, aside):
+    w, h = 1200, 120
     body = f"""
-  <rect x="28" y="26" width="3" height="40" rx="1.5" fill="url(#pink)"/>
-  <text x="46" y="50" font-family="{SANS}" font-size="27" font-weight="700" fill="{TEXT}" letter-spacing="-.7">{escape(title)}</text>
-  <text x="46" y="73" font-family="{TYPE}" font-size="14" fill="{PINK2}">{escape(sub)}</text>
-  <line x1="520" y1="46" x2="1080" y2="46" stroke="{PINK}" stroke-opacity=".1"/>
-  <line x1="520" y1="46" x2="600" y2="46" stroke="url(#pink)">
-    <animate attributeName="x2" values="560;1080;560" dur="9s" repeatCount="indefinite"/></line>
-  <text x="1164" y="58" text-anchor="end" font-family="{TYPE}" font-size="24" fill="{PINK}" fill-opacity=".6">{num}</text>"""
-    return frame(w, h, body, rx=14, glow=False)
+  <text x="0" y="40" font-family="{MONO}" font-size="13" fill="{DIM}" letter-spacing="2">{num}</text>
+  <text x="-2" y="92" font-family="{SANS}" font-size="44" font-weight="700" fill="{TEXT}" letter-spacing="-1.6">{escape(title)}</text>
+  <text x="1200" y="92" text-anchor="end" font-family="{MONO}" font-size="13" fill="{DIM}" letter-spacing="1">{escape(aside)}</text>
+  <line x1="0" y1="118.5" x2="1200" y2="118.5" stroke="{TEXT}" stroke-opacity=".9"/>"""
+    return plain(w, h, body)
 
 
 PROJECTS = [
-    ("hiring", "DevsUnite Hiring", "AI recruiting agents", "in development",
-     ["Describe a role in one line — agents source", "candidates, check them against the brief,", "and run outreach, screening and interviews."],
-     ["TypeScript", "Postgres", "LLM agents"]),
-    ("platform", "DevsUnite", "Developer community platform", "live",
-     ["Jobs, mentorship and learning roadmaps", "for developers — plus the dashboards and", "APIs that run the whole ecosystem."],
-     ["Next.js", "TypeScript", "Node.js"]),
-    ("fitvoice", "FitVoice", "Voice-first AI fitness tracker", "beta",
-     ["Talk to log workouts and meals; LLMs turn", "speech into structured data. Health Connect", "steps, all stored on-device."],
-     ["Android", "TypeScript", "OpenRouter"]),
-    ("jobsniper", "JobSniper", "Job-intelligence engine", "active",
-     ["Scrapes, dedupes and ranks openings across", "job boards so the right roles surface first.", "Dockerised and schedule-driven."],
-     ["Python", "Docker", "Scraping"]),
+    ("DevsUnite Hiring", "AI recruiting agents — a role brief in, a vetted shortlist out.",
+     "TypeScript · Postgres · LLM agents", "In development"),
+    ("DevsUnite", "Developer community: jobs, mentorship and learning roadmaps.",
+     "Next.js · TypeScript · Node", "Live"),
+    ("FitVoice", "Voice-first fitness tracker; speech becomes structured logs.",
+     "Android · TypeScript · OpenRouter", "Beta"),
+    ("JobSniper", "Job-intelligence engine that scrapes, dedupes and ranks roles.",
+     "Python · Docker", "Active"),
 ]
 
 
-def project(p):
-    key, title, sub, status, lines, tags = p
-    w, h = 590, 250
-    tag_svg, tx = "", 32
-    for t in tags:
-        tw = 16 + len(t) * 7.4
-        b, bw_ = badge(tx, 196, t, h=26, fs=10.5)
-        tag_svg += b
-        tx += bw_ + 8
-    desc = "".join(
-        f'<text x="32" y="{124 + i*24}" font-family="{SANS}" font-size="15" fill="{MUTED}">{escape(l)}</text>'
-        for i, l in enumerate(lines)
-    )
-    sw = 20 + len(status) * 8.4
-    body = f"""
-  <rect x="32" y="34" width="3" height="42" rx="1.5" fill="url(#pink)"/>
-  <text x="48" y="54" font-family="{SANS}" font-size="24" font-weight="700" fill="{TEXT}" letter-spacing="-.6">{escape(title)}</text>
-  <text x="48" y="77" font-family="{TYPE}" font-size="15" fill="{PINK2}">{escape(sub)}</text>
-  <rect x="{558-sw:.0f}" y="36" width="{sw:.0f}" height="22" fill="{CHIP}"/>
-  <text x="{558-sw/2:.0f}" y="51" text-anchor="middle" font-family="{SANS}" font-size="10.5" font-weight="700" fill="{CHIP_TEXT}" letter-spacing="1.2">{status.upper()}</text>
-  {desc}
-  {tag_svg}"""
-    return frame(w, h, body)
+def projects():
+    rh = 118
+    w, h = 1200, rh * len(PROJECTS) + 2
+    rows = ""
+    for i, (name, desc, stack, status) in enumerate(PROJECTS):
+        y = i * rh
+        live = status == "Live"
+        dot = (f'<circle cx="{1200 - len(status) * 8.6 - 14:.0f}" cy="{y+41}" r="3.5" fill="{TEXT}"/>' if live else
+               f'<circle cx="{1200 - len(status) * 8.6 - 14:.0f}" cy="{y+41}" r="3.5" stroke="{DIM}" stroke-width="1.2"/>')
+        rows += f"""
+  <text x="0" y="{y+46}" font-family="{MONO}" font-size="13" fill="{DIM}">{i+1:02d}</text>
+  <text x="80" y="{y+50}" font-family="{SANS}" font-size="32" font-weight="700" fill="{TEXT}" letter-spacing="-1">{escape(name)}</text>
+  <text x="80" y="{y+84}" font-family="{SANS}" font-size="17" fill="{MUTED}">{escape(desc)}</text>
+  <text x="1200" y="{y+46}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{TEXT}" letter-spacing="1">{escape(status.upper())}</text>
+  {dot}
+  <text x="1200" y="{y+84}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{DIM}">{escape(stack)}</text>
+  <line x1="0" y1="{y+rh-.5}" x2="1200" y2="{y+rh-.5}" stroke="{LINE}"/>"""
+    return plain(w, h, rows)
 
 
 def stats(d):
-    w, h = 1200, 350
+    w, h = 1200, 330
     ys = d["per_year"]
     top = max(ys.values()) or 1
     n = len(ys)
-    bw, gap, base, hmax = 64, 26, 292, 118
-    bars = ""
+    bars, bw, gap, base, hmax = "", 44, 22, 300, 120
     for i, (y, c) in enumerate(ys.items()):
-        bh = max(4, c / top * hmax)
-        x = 64 + i * (bw + gap)
+        bh = max(2, c / top * hmax)
+        x = i * (bw + gap)
         last = i == n - 1
-        delay = 0.15 * i
         bars += f"""
-    <rect x="{x}" y="{base}" width="{bw}" height="0" rx="8" fill="{'url(#barg)' if last else '#21262d'}">
-      <animate attributeName="height" from="0" to="{bh:.1f}" begin="{delay}s" dur=".9s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/>
-      <animate attributeName="y" from="{base}" to="{base-bh:.1f}" begin="{delay}s" dur=".9s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/>
-    </rect>
-    <text x="{x+bw/2}" y="{base-bh-10:.1f}" text-anchor="middle" font-family="{SANS}" font-size="13" font-weight="600" fill="{TEXT if last else MUTED}" opacity="0">{fmt(c)}
-      <animate attributeName="opacity" from="0" to="1" begin="{delay+.7}s" dur=".3s" fill="freeze"/></text>
-    <text x="{x+bw/2}" y="{base+22}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{DIM}">{y}</text>"""
-    lx, lw = 690, 446
-    seg, cx = "", lx
-    for name, pct, col in d["langs"]:
-        sw = lw * pct / 100
-        seg += f'<rect x="{cx:.1f}" y="112" width="{max(sw, 2):.1f}" height="12" fill="{col}"/>'
-        cx += sw
-    legend = ""
-    for i, (name, pct, col) in enumerate(d["langs"]):
-        lxp = lx + (i % 2) * 230
-        lyp = 162 + (i // 2) * 36
-        legend += f"""<circle cx="{lxp+6}" cy="{lyp-4}" r="5" fill="{col}"/>
-    <text x="{lxp+20}" y="{lyp}" font-family="{SANS}" font-size="14" fill="{TEXT}">{escape(name)}</text>
-    <text x="{lxp+200}" y="{lyp}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{DIM}">{pct:.1f}%</text>"""
+  <rect x="{x}" y="{base-bh:.1f}" width="{bw}" height="{bh:.1f}" fill="{TEXT if last else '#3a3a3a'}"/>
+  <text x="{x}" y="{base-bh-10:.1f}" font-family="{MONO}" font-size="12" fill="{TEXT if last else DIM}">{fmt(c)}</text>
+  <text x="{x}" y="{base+22}" font-family="{MONO}" font-size="12" fill="{DIM}">{y}</text>"""
+    langs = ""
+    for i, (name, pct, _) in enumerate(d["langs"]):
+        y = 64 + i * 42
+        langs += f"""
+  <text x="660" y="{y}" font-family="{SANS}" font-size="17" fill="{TEXT}">{escape(name)}</text>
+  <text x="1200" y="{y}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{DIM}">{pct:.1f}%</text>
+  <rect x="660" y="{y+12}" width="540" height="1" fill="{LINE}"/>
+  <rect x="660" y="{y+11}" width="{max(3, 540 * pct / 100):.1f}" height="3" fill="{TEXT}"/>"""
     body = f"""
-  <defs><linearGradient id="barg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{PINK2}"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
-  <clipPath id="lang"><rect x="{lx}" y="112" width="{lw}" height="12" rx="6"/></clipPath></defs>
-  <text x="64" y="64" font-family="{TYPE}" font-size="16" fill="{PINK2}">contributions by year</text>
-  <text x="64" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">Public + private · <tspan fill="{TEXT}" font-weight="600">{d['active']}</tspan> active days · <tspan fill="{TEXT}" font-weight="600">{d['streak']}</tspan>-day streak</text>
+  <text x="0" y="26" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">CONTRIBUTIONS / YEAR</text>
+  <text x="-3" y="104" font-family="{SANS}" font-size="72" font-weight="700" fill="{TEXT}" letter-spacing="-3">{fmt(d['lifetime'])}</text>
+  <text x="0" y="136" font-family="{MONO}" font-size="13" fill="{DIM}">since {min(ys)} · {d['active']} active days · {d['streak']}-day streak</text>
   {bars}
-  <line x1="640" y1="48" x2="640" y2="310" stroke="{PINK}" stroke-opacity=".08"/>
-  <text x="{lx}" y="64" font-family="{TYPE}" font-size="16" fill="{PINK2}">languages · all repos</text>
-  <text x="{lx}" y="94" font-family="{SANS}" font-size="15" fill="{MUTED}">By code size across {d['repos']} repositories</text>
-  <g clip-path="url(#lang)">{seg}</g>
-  {legend}"""
-    return frame(w, h, body, glow=False)
+  <line x1="620.5" y1="0" x2="620.5" y2="{h}" stroke="{LINE}"/>
+  <text x="660" y="26" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">LANGUAGES / ALL {d['repos']} REPOS</text>
+  {langs}"""
+    return plain(w, h, body)
 
 
 TOOLS = [
-    ("languages", ["TypeScript", "JavaScript", "Python", "Kotlin", "Java", "C++"]),
-    ("frontend", ["Next.js", "React", "Redux", "Tailwind", "MUI", "Vite"]),
-    ("backend", ["Node.js", "Express", "PostgreSQL", "MongoDB", "Redis", "Prisma"]),
-    ("ai + infra", ["LLM agents", "OpenRouter", "Docker", "AWS", "GCP", "Vercel"]),
+    ("Languages", ["TypeScript", "JavaScript", "Python", "Kotlin", "Java"]),
+    ("Frontend", ["Next.js", "React", "Redux", "Tailwind CSS", "Vite"]),
+    ("Backend", ["Node.js", "Express", "PostgreSQL", "MongoDB", "Redis"]),
+    ("AI & Infra", ["LLM agents", "OpenRouter", "Docker", "AWS · GCP", "Vercel"]),
 ]
 
 
 def tools():
-    w, h = 1200, 290
-    rows = ""
-    for r, (label, items) in enumerate(TOOLS):
-        y = 48 + r * 56
-        rows += f'<text x="48" y="{y+21}" font-family="{TYPE}" font-size="15" fill="{PINK2}">{label}</text>'
-        x = 190
-        for t in items:
-            b, bw_ = badge(x, y, t, h=30, fs=11.5)
-            rows += b
-            x += bw_ + 10
-    return frame(w, h, rows)
+    w, h = 1200, 250
+    cols = ""
+    for c, (head, items) in enumerate(TOOLS):
+        x = c * 310
+        cols += f'<text x="{x}" y="22" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">{escape(head.upper())}</text>'
+        cols += f'<line x1="{x}" y1="38.5" x2="{x+270}" y2="38.5" stroke="{LINE}"/>'
+        for i, t in enumerate(items):
+            cols += f'<text x="{x}" y="{78 + i*38}" font-family="{SANS}" font-size="19" fill="{TEXT}">{escape(t)}</text>'
+    return plain(w, h, cols)
 
 
 LINKS = [
-    ("linkedin", "LinkedIn", "in/nikhil-tomar"),
-    ("email", "Email", "nikhiltomar2690@gmail"),
-    ("resume", "Résumé", "view experience"),
+    ("linkedin", "LinkedIn"),
+    ("email", "Email"),
+    ("resume", "Résumé"),
 ]
 
 
-ICONS = {
-    "linkedin": '<rect x="14" y="14" width="22" height="22" rx="4" fill="#111111"/><path fill="#fff" d="M18.5 22h2.8v9h-2.8zM19.9 17.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM23 22h2.7v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.5 2 3.5 4.5V31h-2.8v-4.3c0-1 0-2.4-1.4-2.4s-1.7 1.1-1.7 2.3V31H23z"/>',
-    "email": '<rect x="13" y="16" width="24" height="18" rx="2" fill="#111111"/><path d="M14 18 L25 26 L36 18" stroke="#fff" stroke-width="2" fill="none"/>',
-    "resume": '<path d="M17 13h11l6 6v18H17z" fill="#111111"/><path d="M28 13v6h6" fill="#6b6b6b"/><path d="M20 24h11M20 28h11M20 32h7" stroke="#fff" stroke-width="1.6"/>',
-}
-
-
-def button(key, label, hint):
-    w, h = 250, 50
+def link(label):
+    w, h = 170, 40
     body = f"""
-  <rect width="50" height="50" fill="{CHIP}"/>
-  {ICONS[key]}
-  <rect x="50" width="{w-50}" height="50" fill="#ffffff"/>
-  <text x="{50 + (w-50)/2:.0f}" y="31" text-anchor="middle" font-family="{SANS}" font-size="14" font-weight="700" fill="#24292f" letter-spacing="2">{escape(label.upper())}</text>"""
-    return frame(w, h, body, rx=4, glow=False).replace('fill="url(#dots)"', 'fill="none"')
+  <text x="0" y="26" font-family="{SANS}" font-size="18" font-weight="600" fill="{TEXT}" text-decoration="underline">{escape(label)}<tspan dx="8" font-weight="400" fill="{DIM}" text-decoration="none">↗</tspan></text>"""
+    return plain(w, h, body)
 
 
 OSS = [
     ("leetcode", "leetcode-api-docker", "Self-hostable LeetCode data API", "TypeScript · Docker"),
-    ("passwordless", "passwordless-auth", "Magic-link + JWT auth flow", "Node · Express · JWT"),
+    ("passwordless", "passwordless-auth", "Magic-link and JWT authentication", "Node · Express"),
     ("mentorship", "devsunite_mentorship_api", "Mentorship booking API", "TypeScript · Node"),
     ("cryptoniks", "CryptoNiks", "Crypto market dashboard", "React · Chart.js"),
 ]
 
 
-def oss(key, name, desc, stack):
-    w, h = 590, 110
+def oss(i, name, desc, stack):
+    w, h = 1200, 76
     body = f"""
-  <text x="28" y="44" font-family="{MONO}" font-size="16" font-weight="600" fill="{TEXT}">{escape(name)}</text>
-  <text x="28" y="72" font-family="{SANS}" font-size="14" fill="{MUTED}">{escape(desc)}</text>
-  <text x="28" y="94" font-family="{TYPE}" font-size="13" fill="{PINK2}">{escape(stack)}</text>
-  <text x="560" y="46" text-anchor="end" font-family="{SANS}" font-size="18" fill="{PINK}">↗</text>"""
-    return frame(w, h, body, glow=False)
+  <text x="0" y="44" font-family="{MONO}" font-size="13" fill="{DIM}">{i:02d}</text>
+  <text x="80" y="45" font-family="{MONO}" font-size="19" font-weight="700" fill="{TEXT}">{escape(name)}</text>
+  <text x="520" y="45" font-family="{SANS}" font-size="16" fill="{MUTED}">{escape(desc)}</text>
+  <text x="1160" y="45" text-anchor="end" font-family="{MONO}" font-size="13" fill="{DIM}">{escape(stack)}</text>
+  <text x="1200" y="45" text-anchor="end" font-family="{SANS}" font-size="18" fill="{TEXT}">↗</text>
+  <line x1="0" y1="75.5" x2="1200" y2="75.5" stroke="{LINE}"/>"""
+    return plain(w, h, body)
 
 
 def contact():
@@ -376,8 +353,7 @@ def contact():
     iw = 353
     body = f"""
   {image_panel("bottom.jpg", w - iw, 0, iw, h, "left")}
-  {sparkle(110, 70, 6, .4)}{sparkle(150, 110, 3.5, 1.6)}
-  <text x="64" y="120" font-family="{TYPE}" font-size="18" fill="{PINK2}">feel free to reach out &lt;3</text>
+  <text x="64" y="120" font-family="{TYPE}" font-size="18" fill="{PINK2}">GET IN TOUCH</text>
   <text x="60" y="190" font-family="{SANS}" font-size="52" font-weight="800" fill="{TEXT}" letter-spacing="-2">Let&apos;s build something</text>
   <text x="60" y="248" font-family="{SANS}" font-size="52" font-weight="800" fill="url(#pink)" letter-spacing="-2">worth shipping.</text>
   <text x="64" y="300" font-family="{SANS}" font-size="18" fill="{MUTED}">Open to collaborations, freelance builds and interesting problems.</text>
@@ -386,7 +362,7 @@ def contact():
     <text x="64" y="376"><tspan fill="{PINK}">web   </tspan>linkedin.com/in/nikhil-tomar-686a3921b</text>
   </g>
   <text x="64" y="424" font-family="{MONO}" font-size="11" fill="{DIM}" fill-opacity=".8">updated {dt.date.today():%b %d, %Y} · drawn from live GitHub data</text>"""
-    return frame(w, h, body)
+    return frame(w, h, body, glow=False)
 
 
 def main():
@@ -395,17 +371,16 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "hero.svg").write_text(hero(d))
-    (OUT / "stats.svg").write_text(stats(d))
-    (OUT / "tools.svg").write_text(tools())
+    (OUT / "projects.svg").write_text(projects())
+    (OUT / "numbers.svg").write_text(stats(d))
+    (OUT / "stack.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
-        (OUT / f"section-{s[0]}.svg").write_text(section(*s))
-    for p in PROJECTS:
-        (OUT / f"project-{p[0]}.svg").write_text(project(p))
-    for k, l, hint in LINKS:
-        (OUT / f"btn-{k}.svg").write_text(button(k, l, hint))
-    for k, n, de, st in OSS:
-        (OUT / f"oss-{k}.svg").write_text(oss(k, n, de, st))
+        (OUT / f"h-{s[0]}.svg").write_text(section(*s))
+    for k, label in LINKS:
+        (OUT / f"link-{k}.svg").write_text(link(label))
+    for i, (k, n, de, st) in enumerate(OSS, 1):
+        (OUT / f"repo-{k}.svg").write_text(oss(i, n, de, st))
     print(json.dumps({k: v for k, v in d.items() if k != "langs"}))
 
 
