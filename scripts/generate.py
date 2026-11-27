@@ -248,42 +248,53 @@ PROJECTS = [
 
 
 def projects():
-    cw, ch = 600, 330
+    cw, ch = 600, 340
     w, h = 1200, ch * 2
-    body = f'<line x1="600.5" y1="0" x2="600.5" y2="{h}" stroke="{LINE}"/><line x1="0" y1="{ch}.5" x2="1200" y2="{ch}.5" stroke="{LINE}"/>'
+    body = ""
     for i, (name, status, live, desc, flow, stack) in enumerate(PROJECTS):
-        ox = (i % 2) * cw + (0 if i % 2 == 0 else 40)
-        oy = (i // 2) * ch + 36
-        inner = cw - 46
-        dot = (f'<circle cx="{ox+inner-len(status)*8.4-14:.0f}" cy="{oy-4}" r="3.5" fill="{TEXT}"/>' if live else
-               f'<circle cx="{ox+inner-len(status)*8.4-14:.0f}" cy="{oy-4}" r="3.5" stroke="{DIM}" stroke-width="1.2"/>')
-        body += f'<text x="{ox}" y="{oy}" font-family="{MONO}" font-size="12" fill="{DIM}" letter-spacing="2">{i+1:02d}</text>'
-        body += f'<text x="{ox+inner}" y="{oy}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{TEXT}" letter-spacing="1.5">{escape(status.upper())}</text>{dot}'
-        body += f'<text x="{ox-2}" y="{oy+48}" font-family="{SANS}" font-size="34" font-weight="700" fill="{TEXT}" letter-spacing="-1.2">{escape(name)}</text>'
+        col, row = i % 2, i // 2
+        x0, y0 = col * cw, row * ch
+        inv = (col + row) % 2 == 0          # diagonal: top-left + bottom-right
+        fg = "#0d1117" if inv else TEXT
+        mid = "#3d3d3d" if inv else MUTED
+        dim = "#6b6b6b" if inv else DIM
+        rail = "#d6d6d6" if inv else LINE
+        node_fill = "#ffffff" if inv else BG
+        tile_fill, tile_stroke = ("#f2f2f2", "#e2e2e2") if inv else ("#ffffff", "none")
+        if inv:
+            body += f'<rect x="{x0}" y="{y0}" width="{cw}" height="{ch}" fill="#ffffff"/>'
+        else:
+            body += f'<rect x="{x0+.5}" y="{y0+.5}" width="{cw-1}" height="{ch-1}" fill="none" stroke="{LINE}"/>'
+        ox, oy, inner = x0 + 40, y0 + 56, cw - 80
+        sx_dot = ox + inner - len(status) * 8.4 - 14
+        dot = (f'<circle cx="{sx_dot:.0f}" cy="{oy-4}" r="3.5" fill="{fg}"/>' if live else
+               f'<circle cx="{sx_dot:.0f}" cy="{oy-4}" r="3.5" stroke="{dim}" stroke-width="1.2"/>')
+        body += f'<text x="{ox}" y="{oy}" font-family="{MONO}" font-size="12" fill="{dim}" letter-spacing="2">{i+1:02d}</text>'
+        body += f'<text x="{ox+inner}" y="{oy}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{fg}" letter-spacing="1.5">{escape(status.upper())}</text>{dot}'
+        body += f'<text x="{ox-2}" y="{oy+48}" font-family="{SANS}" font-size="34" font-weight="700" fill="{fg}" letter-spacing="-1.2">{escape(name)}</text>'
         for k, line in enumerate(desc):
-            body += f'<text x="{ox}" y="{oy+82+k*23}" font-family="{SANS}" font-size="16" fill="{MUTED}">{escape(line)}</text>'
-        # mini pipeline
+            body += f'<text x="{ox}" y="{oy+82+k*23}" font-family="{SANS}" font-size="16" fill="{mid}">{escape(line)}</text>'
         ry = oy + 160
         rx0, rx1 = ox + 6, ox + inner - 6
         step = (rx1 - rx0) / (len(flow) - 1)
-        body += f'<line x1="{rx0}" y1="{ry}" x2="{rx1}" y2="{ry}" stroke="{LINE}" stroke-width="1.5"/>'
-        body += (f'<line x1="{rx0}" y1="{ry}" x2="{rx1}" y2="{ry}" stroke="{TEXT}" stroke-width="1.5" stroke-dasharray="70 {inner+70:.0f}">'
+        body += f'<line x1="{rx0}" y1="{ry}" x2="{rx1}" y2="{ry}" stroke="{rail}" stroke-width="1.5"/>'
+        body += (f'<line x1="{rx0}" y1="{ry}" x2="{rx1}" y2="{ry}" stroke="{fg}" stroke-width="1.5" stroke-dasharray="70 {inner+70:.0f}">'
                  f'<animate attributeName="stroke-dashoffset" from="70" to="-{inner:.0f}" dur="{3.5 + i*0.4:.1f}s" repeatCount="indefinite"/></line>')
         for j, st in enumerate(flow):
             sx = rx0 + j * step
             anchor = "start" if j == 0 else ("end" if j == len(flow) - 1 else "middle")
-            body += f'<circle cx="{sx:.1f}" cy="{ry}" r="4" fill="{BG}" stroke="{TEXT}" stroke-width="1.5"/>'
-            body += f'<text x="{sx:.1f}" y="{ry+24}" text-anchor="{anchor}" font-family="{MONO}" font-size="12" fill="{MUTED}">{escape(st)}</text>'
-        # stack logos + private note
+            tx = sx - 6 if j == 0 else (sx + 6 if j == len(flow) - 1 else sx)
+            body += f'<circle cx="{sx:.1f}" cy="{ry}" r="4" fill="{node_fill}" stroke="{fg}" stroke-width="1.5"/>'
+            body += f'<text x="{tx:.1f}" y="{ry+24}" text-anchor="{anchor}" font-family="{MONO}" font-size="12" fill="{mid}">{escape(st)}</text>'
         ly = oy + 212
         for j, key in enumerate(stack):
             tx = ox + j * 46
-            body += f'<rect x="{tx}" y="{ly}" width="38" height="38" rx="9" fill="#ffffff"/>'
+            body += f'<rect x="{tx}" y="{ly}" width="38" height="38" rx="9" fill="{tile_fill}" stroke="{tile_stroke}"/>'
             if key == "llm":
                 body += llm_icon(tx, ly, 38)
             else:
                 body += f'<image href="{logo_uri(key)}" x="{tx+7}" y="{ly+7}" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>'
-        body += f'<text x="{ox+inner}" y="{ly+24}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{DIM}" letter-spacing="1">PRIVATE REPO</text>'
+        body += f'<text x="{ox+inner}" y="{ly+24}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{dim}" letter-spacing="1">PRIVATE REPO</text>'
     return plain(w, h, body)
 
 
@@ -443,7 +454,7 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "work2.svg").write_text(projects())
+    (OUT / "work3.svg").write_text(projects())
     (OUT / "build.svg").write_text(tools())
     (OUT / "contact.svg").write_text(contact())
     for s in SECTIONS:
