@@ -11,7 +11,7 @@
 <br/>
 
 <img src="./assets/h4-work.svg" width="100%" alt="Selected work" />
-<img src="./assets/work8.svg" width="100%" alt="DevsUnite Hiring, DevsUnite, FitVoice, JobSniper — how each works" />
+<img src="./assets/work9.svg" width="100%" alt="DevsUnite Hiring, DevsUnite, FitVoice, JobSniper — how each works" />
 
 <br/><br/>
 

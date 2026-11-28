@@ -233,7 +233,7 @@ PROJECTS = [
      ["brief", "source", "rank", "outreach", "screen", "interview"],
      ["nextjs", "fastify", "postgresql", "typescript", "llm"]),
     ("DevsUnite", "Live", True,
-     ["AI career engine: 14K+ live tech roles, resumes", "tailored per job, and AI mock interviews to prep."],
+     ["AI career copilot for early-career devs: find roles,", "tailor your resume per job, then ace AI mock interviews."],
      ["find", "match", "tailor", "apply", "interview prep"],
      ["nextjs", "typescript", "nodejs", "llm"]),
     ("FitVoice", "Beta", False,
@@ -241,7 +241,7 @@ PROJECTS = [
      ["speak", "steps", "gym", "diet", "AI trainer"],
      ["android", "typescript", "llm"]),
     ("JobSniper", "Running", True,
-     ["Zero-human pipeline behind DevsUnite's 14K+ roles:", "10+ boards and ATS feeds, deduped and AI-enriched."],
+     ["Zero-human job-intelligence pipeline: 10+ boards and", "company ATS feeds, deduped, AI-enriched and verified."],
      ["scrape", "dedupe", "enrich", "verify", "publish"],
      ["python", "githubactions", "llm", "firebase", "docker"]),
 ]
@@ -468,7 +468,7 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "work8.svg").write_text(projects())
+    (OUT / "work9.svg").write_text(projects())
     (OUT / "build2.svg").write_text(tools())
     (OUT / "contact3.svg").write_text(contact())
     for s in SECTIONS:
