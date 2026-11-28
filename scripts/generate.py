@@ -241,9 +241,9 @@ PROJECTS = [
      ["speak", "steps", "gym", "diet", "AI trainer"],
      ["android", "typescript", "llm"]),
     ("JobSniper", "Running", True,
-     ["Zero-human job-intelligence pipeline: 10+ boards and", "company ATS feeds, deduped, AI-enriched and verified."],
-     ["scrape", "dedupe", "enrich", "verify", "publish"],
-     ["python", "githubactions", "llm", "firebase", "docker"]),
+     ["Personal job radar: hunts fresh roles across the web,", "filters out the noise and alerts you first."],
+     ["hunt", "filter", "rank", "alert"],
+     ["python", "githubactions", "llm", "docker"]),
 ]
 
 
@@ -468,7 +468,7 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "work9.svg").write_text(projects())
+    (OUT / "work10.svg").write_text(projects())
     (OUT / "build2.svg").write_text(tools())
     (OUT / "contact3.svg").write_text(contact())
     for s in SECTIONS:
