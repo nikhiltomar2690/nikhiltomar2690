@@ -233,9 +233,9 @@ PROJECTS = [
      ["brief", "source", "vet", "outreach", "interview"],
      ["typescript", "nodejs", "postgresql", "llm"]),
     ("DevsUnite", "Live", True,
-     ["Developer community platform: jobs,", "mentorship and learning roadmaps."],
-     ["discover", "learn", "mentor", "get hired"],
-     ["nextjs", "typescript", "nodejs", "mongodb"]),
+     ["AI job engine: 14K+ live tech roles, auto-parsed,", "matched to you, with resumes tailored per job."],
+     ["ingest", "parse", "match", "tailor", "apply"],
+     ["nextjs", "typescript", "nodejs", "llm"]),
     ("FitVoice", "Beta", False,
      ["Fully voice-driven fitness app: tracks steps,", "gym and diet, with an AI personal trainer."],
      ["speak", "steps", "gym", "diet", "AI trainer"],
@@ -468,7 +468,7 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "work3.svg").write_text(projects())
+    (OUT / "work4.svg").write_text(projects())
     (OUT / "build2.svg").write_text(tools())
     (OUT / "contact3.svg").write_text(contact())
     for s in SECTIONS:
