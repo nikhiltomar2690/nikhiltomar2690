@@ -229,9 +229,9 @@ def section(key, num, title, aside):
 
 PROJECTS = [
     ("DevsUnite Hiring", "In development", False,
-     ["AI recruiting agents: a one-line role brief in,", "a vetted, contacted shortlist out."],
-     ["brief", "source", "vet", "outreach", "interview"],
-     ["typescript", "nodejs", "postgresql", "llm"]),
+     ["Agentic recruiting: one-line brief to LinkedIn sourcing,", "AI-ranked shortlists and outreach from your own inbox."],
+     ["brief", "source", "rank", "outreach", "screen", "interview"],
+     ["nextjs", "fastify", "postgresql", "typescript", "llm"]),
     ("DevsUnite", "Live", True,
      ["AI career engine: 14K+ live tech roles, resumes", "tailored per job, and AI mock interviews to prep."],
      ["find", "match", "tailor", "apply", "interview prep"],
@@ -468,7 +468,7 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "work6.svg").write_text(projects())
+    (OUT / "work7.svg").write_text(projects())
     (OUT / "build2.svg").write_text(tools())
     (OUT / "contact3.svg").write_text(contact())
     for s in SECTIONS:
