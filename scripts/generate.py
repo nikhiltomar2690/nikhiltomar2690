@@ -468,7 +468,13 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "work11.svg").write_text(projects())
+    grid = projects()
+    head = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680"'
+    assert grid.startswith(head)
+    for i in range(4):
+        x, y = (i % 2) * 600, (i // 2) * 340
+        cell = grid.replace(head, f'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="{x} {y} 600 340"', 1)
+        (OUT / f"card{i+1}.svg").write_text(cell)
     (OUT / "build2.svg").write_text(tools())
     (OUT / "contact3.svg").write_text(contact())
     for s in SECTIONS:
