@@ -240,10 +240,10 @@ PROJECTS = [
      ["Fully voice-driven fitness app: tracks steps,", "gym and diet, with an AI personal trainer."],
      ["speak", "steps", "gym", "diet", "AI trainer"],
      ["android", "typescript", "llm"]),
-    ("JobSniper", "Active", False,
-     ["Job-intelligence engine that scrapes,", "dedupes and ranks roles across boards."],
-     ["scrape", "dedupe", "rank", "alert"],
-     ["python", "docker"]),
+    ("JobSniper", "Running", True,
+     ["Zero-human pipeline behind DevsUnite's 14K+ roles:", "10+ boards and ATS feeds, deduped and AI-enriched."],
+     ["scrape", "dedupe", "enrich", "verify", "publish"],
+     ["python", "githubactions", "llm", "firebase", "docker"]),
 ]
 
 
@@ -468,7 +468,7 @@ def main():
         old.unlink()
     d = fetch()
     (OUT / "intro2.svg").write_text(hero(d))
-    (OUT / "work7.svg").write_text(projects())
+    (OUT / "work8.svg").write_text(projects())
     (OUT / "build2.svg").write_text(tools())
     (OUT / "contact3.svg").write_text(contact())
     for s in SECTIONS:
